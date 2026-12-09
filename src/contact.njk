@@ -70,18 +70,14 @@ faqs:
     {% set sectionHeadId = "contact-map-title" %}
     {% set sectionLead = site.addressFull ~ " · Métro ligne 7 Mairie d'Ivry" %}
     {% include "conversion-section-head.njk" %}
-    <a
-      href="{{ site.googleReviews.mapsPlaceUrl }}"
-      class="conversion-map__open"
-      target="_blank"
-      rel="noopener noreferrer"
-      data-track="click_maps"
-      data-track-pos="contact_map"
-    >
-      <span class="conversion-map__pin" aria-hidden="true">📍</span>
-      <span class="conversion-map__address">{{ site.addressFull }}</span>
-      <span class="conversion-map__cta">Ouvrir le plan dans Google Maps →</span>
-    </a>
+    <iframe
+      class="conversion-map__frame"
+      title="Plan RED-K MOTORS — {{ site.addressFull }}"
+      src="{{ site.mapsEmbedUrl }}"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
     <p class="conversion-map__routes">
       <a href="{{ site.wazeUrl }}" target="_blank" rel="noopener noreferrer" data-track="click_waze" data-track-pos="contact_map">Itinéraire Waze</a>
       ·
