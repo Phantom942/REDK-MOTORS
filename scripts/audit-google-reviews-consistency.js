@@ -42,7 +42,7 @@ if (Number(reviews.rating) !== Number(EXPECTED_RATING)) {
   ok(`rating aligné : ${EXPECTED_RATING}`);
 }
 
-const staleCounts = [42, 45, 51];
+const staleCounts = [42, 45, 51, 53];
 const scanRoots = [
   path.join(root, 'src'),
   path.join(root, 'assets'),

@@ -25,11 +25,11 @@ const existing = JSON.parse(
 );
 const site = JSON.parse(fs.readFileSync(path.join(root, 'src/_data/site.json'), 'utf8'));
 
-assert.strictEqual(existing.count, 53);
+assert.strictEqual(existing.count, 61);
 assert.strictEqual(existing.rating, 4.9);
-assert.strictEqual(site.googleReviews.count, 53);
+assert.strictEqual(site.googleReviews.count, 61);
 assert.strictEqual(site.googleReviews.rating, 4.9);
-ok('référence actuelle 53 / 4.9 alignée site + googleReviews.json');
+ok('référence actuelle 61 / 4.9 alignée site + googleReviews.json');
 
 const required = requiredAuthorsFromReviewPages();
 assert.ok(required.length > 5, 'reviewPages doit lister des auteurs');
