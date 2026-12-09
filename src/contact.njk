@@ -1,10 +1,10 @@
 ﻿---
 layout: base.njk
 title: "Contact & RDV Ivry | RED-K MOTORS"
-description: "Prenez RDV chez RED-K MOTORS : 9 rue Michelet, 94200 Ivry. ☎ 06 48 74 56 68 · WhatsApp · lun–sam 9h–19h. Devis écrit avant intervention."
+description: "Contact RED-K MOTORS à Ivry : ☎ 06 48 74 56 68 · WhatsApp photos · plan Apple/Google/Waze · prix indicatifs · lun–sam 9h–19h."
 pageKey: contact
 date: 2026-06-11
-lastReviewed: 2026-07-01
+lastReviewed: 2026-12-09
 hasHeroVideo: true
 hideServiceAreas: true
 scripts:
@@ -35,13 +35,15 @@ contactPageSchema:
     "@id": "https://redkmotors.fr/#business"
 faqs:
   - question: "Dois-je prendre rendez-vous pour un diagnostic ?"
-    answer: "Oui, pour garantir la disponibilité d'un technicien et réduire votre temps d'attente sur place."
+    answer: "Oui — ça garantit un créneau technicien et limite l'attente. Appelez le 06 48 74 56 68 ou WhatsApp."
   - question: "Y a-t-il un parking pour déposer le véhicule ?"
-    answer: "Oui — parking pour dépôt de véhicule sur place au 9 rue Michelet. Pas de service de navette."
+    answer: "Oui — parking pour dépôt sur place au 9 rue Michelet. Pas de service de navette."
   - question: "Quels sont vos horaires ?"
     answer: "Lundi au samedi, 9h–19h. Fermé le dimanche."
   - question: "Puis-je envoyer des photos pour un premier avis ?"
-    answer: "Oui, par WhatsApp ou email — utile pour préparer le devis."
+    answer: "Oui — WhatsApp ou email avec marque, modèle, immat et le symptôme (ou une photo). On vous dit si un passage atelier est utile."
+  - question: "Les prix sur le site sont-ils fermes ?"
+    answer: "Non — ce sont des fourchettes indicatives TTC. Le devis écrit après inspection est gratuit et ferme avant travaux."
   - question: "Comment je suis tenu au courant de l'avancement ?"
     answer: "Appel ou WhatsApp aux étapes clés : devis validé, début des travaux, véhicule prêt."
 ---
@@ -52,9 +54,9 @@ faqs:
 {% endset %}
 {% set heroAria = "contact-hero-title" %}
 {% set heroClass = "hero--subpage hero--conversion" %}
-{% set heroTitle = "Contacter RED-K MOTORS" %}
+{% set heroTitle = "Contactez RED-K MOTORS" %}
 {% set heroKicker = "Ivry (94) · Lun–sam 9h–19h" %}
-{% set heroDesc = "9 rue Michelet — appelez ou écrivez sur WhatsApp. Pas de formulaire en ligne." %}
+{% set heroDesc = "9 rue Michelet — appel ou WhatsApp pour un RDV. Devis écrit avant travaux." %}
 {% set videoSrc = "contact.mp4" %}
 {% set videoPoster = "/assets/posters/contact-poster.webp" %}
 {% include "hero-video.njk" %}
@@ -88,23 +90,7 @@ faqs:
   </div>
 </section>
 
-{% include "conversion-services-nav.njk" %}
-
-{% set hubGuides = priceExamplesHub.allGuides() %}
-{% set hubLayout = "cards" %}
-{% set hubKicker = "Avant le RDV" %}
-{% set hubTitle = "Estimer un budget" %}
-{% set hubLead = "Guides prix indicatifs — utile avant l'appel ou l'envoi de photos WhatsApp." %}
-{% set hubTrack = "contact_exemples" %}
-{% include "price-examples-hub.njk" %}
-
-{% set blogTeaserTrack = "contact_blog" %}
-{% set blogTeaserTitle = "Préparer votre visite" %}
-{% set blogTeaserLead = "Comprendre le symptôme avant le diagnostic en atelier." %}
-{% include "conversion-blog-teaser.njk" %}
-
-{% set lpId = pageKey %}
-{% include "lp-related-services.njk" %}
+{% include "contact-prix-teaser.njk" %}
 
 <section class="faq conversion-faq" aria-labelledby="contact-faq">
   <div class="container faq__inner faq__inner--compact">
@@ -127,5 +113,6 @@ faqs:
 
 {% set contactVariant = 'footer' %}
 {% set contactTitle = "Besoin d'un RDV ?" %}
-{% set contactLead = "Appelez en journée — c'est le plus rapide." %}
+{% set contactLead = "Appelez en journée — c'est le plus rapide. WhatsApp pour photos et immatriculation." %}
+{% set contactHideCoords = true %}
 {% include "conversion-contact.njk" %}

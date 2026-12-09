@@ -157,11 +157,11 @@ const GENERIC_SEO = {
       "On vérifie l'usure et la dimension, on monte et équilibre correctement. Diagnostic offert à chaque intervention — parallélisme recommandé si besoin, expliqué avant devis.",
   },
   clim: {
-    title: "Prix recharge clim voiture · 40 € | Ivry",
+    title: "Prix recharge clim voiture · R134a / R1234yf | Ivry",
     metaDescription:
-      "Prix recharge clim voiture : 40 € après contrôle à Ivry (Renault & toutes marques). Fuite chiffrée avant travaux · ☎ 06 48 74 56 68.",
+      "Prix recharge clim à Ivry : R134a 49–89 € · R1234yf 99–169 € après contrôle. Fuite chiffrée avant travaux · ☎ 06 48 74 56 68.",
     searchQuery: "Prix recharge climatisation voiture",
-    heroTitle: "Prix recharge clim voiture : 40 € — avant que la chaleur vous rattrape",
+    heroTitle: "Prix recharge clim : selon le gaz de votre voiture",
     problemTitle: "Clim tiède en été : inconfort, fatigue au volant, trajets subis",
     problemLead:
       "Air tiède, odeur de moisi, buée qui revient : une climatisation défaillante transforme chaque trajet en corvée. Et une recharge « au hasard » sans contrôle peut masquer une fuite — pour repayer dans 3 mois.",
@@ -171,9 +171,9 @@ const GENERIC_SEO = {
       "Peur de payer une recharge inutile si le gaz fuit",
       "Attente interminable en pleine canicule",
     ],
-    solutionTitle: "Recharge clim 40 € — après contrôle, diagnostic offert",
+    solutionTitle: "Deux tarifs clairs — R134a ou R1234yf — après contrôle",
     solutionLead:
-      "Contrôle du circuit avant recharge. Si tout est OK : 40 €. Fuite ou compresseur : on vous l'explique clairement avant tout travaux supplémentaire. Diagnostic offert à chaque intervention.",
+      "On lit l'étiquette sous le capot, on contrôle l'étanchéité, puis on recharge le bon gaz. R134a (souvent avant 2017) : 49–89 €. R1234yf (souvent depuis 2017) : 99–169 €. Fuite ou compresseur : chiffré avant travaux. Diagnostic offert à chaque intervention.",
   },
   embrayage: {
     title: "Prix embrayage voiture · 800–1600 € | Ivry",
@@ -372,10 +372,10 @@ const SERVICES = {
     serviceLabel: "recharge de climatisation",
     serviceUrl: "/entretien/",
     network: [75, 160],
-    redkPrice: "40 €",
+    redkPrice: "R134a 49–89 € · R1234yf 99–169 €",
     redkHighlight: DIAGNOSTIC_OFFERT,
     redkNote:
-      "Recharge 40 € après contrôle d'étanchéité. Fuite ou compresseur : chiffré séparément, expliqué avant validation.",
+      "Après contrôle d'étanchéité. Type de gaz lu sur l'étiquette sous le capot. Fuite ou compresseur : chiffré séparément avant validation.",
     networkNote: "recharge gaz + contrôle basique, sans réparation fuite",
     specifics: [
       "Clim tiède, odeur ou bruit : diagnostic circuit avant recharge.",

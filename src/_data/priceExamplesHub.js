@@ -87,7 +87,7 @@ const GUIDE_META = {
   },
   "prix-recharge-climatisation": {
     hook: "Air tiède ou odeur de moisi : une recharge sans contrôle peut fuir en 3 mois.",
-    redkExample: "40 €",
+    redkExample: "R134a 49–89 € · R1234yf 99–169 €",
     cta: "Exemple clim détaillé",
   },
   "prix-courroie-distribution": {

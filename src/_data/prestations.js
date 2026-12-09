@@ -749,8 +749,8 @@ const SEO_CONTENT = {
   "recharge-clim": {
     seoTitle: "Recharge clim à Ivry-sur-Seine",
     seoParagraphs: [
-      "Recharge climatisation à Ivry après contrôle d'étanchéité. Clim qui ne refroidit plus, air tiède ou odeur : on mesure les pressions avant toute recharge.",
-      "Si fuite ou compresseur HS, la réparation est chiffrée au devis après inspection — distincte d'une simple recharge. Voir aussi le guide prix clim 94.",
+      "Recharge climatisation à Ivry après contrôle d'étanchéité. Clim qui ne refroidit plus, air tiède ou odeur : on mesure les pressions et on lit le type de gaz (R134a ou R1234yf) avant toute recharge.",
+      "Indicatif atelier : R134a 49–89 € · R1234yf 99–169 €. Fuite ou compresseur HS : chiffré au devis, distinct d'une simple recharge. Guide : prix clim 94.",
     ],
     seoFooter: "RDV clim : téléphone, WhatsApp — atelier 9 rue Michelet.",
     seoProblems: [

@@ -49,11 +49,28 @@ const rows = [
     offer: { name: "Changement pneus (montage 4 + équilibrage)", minPrice: 60, maxPrice: 150, guideSlug: "prix-montage-pneus" },
   },
   {
-    label: "Recharge climatisation",
-    priceHtml: "40&nbsp;€",
+    label: "Recharge clim gaz R134a (souvent avant 2017)",
+    priceHtml: "49&nbsp;€ – 89&nbsp;€",
     guideSlug: "prix-recharge-climatisation",
     guideLabel: "Exemple clim détaillé",
-    offer: { name: "Recharge climatisation", price: 40, guideSlug: "prix-recharge-climatisation" },
+    offer: {
+      name: "Recharge climatisation R134a",
+      minPrice: 49,
+      maxPrice: 89,
+      guideSlug: "prix-recharge-climatisation",
+    },
+  },
+  {
+    label: "Recharge clim gaz R1234yf (souvent depuis 2017)",
+    priceHtml: "99&nbsp;€ – 169&nbsp;€",
+    guideSlug: "prix-recharge-climatisation",
+    guideLabel: "Exemple clim détaillé",
+    offer: {
+      name: "Recharge climatisation R1234yf",
+      minPrice: 99,
+      maxPrice: 169,
+      guideSlug: "prix-recharge-climatisation",
+    },
   },
   {
     label: "Réparation climatisation (fuite, compresseur…)",

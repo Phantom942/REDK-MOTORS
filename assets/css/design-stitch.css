@@ -3588,6 +3588,33 @@ body.design-stitch a[class*="btn--"] {
   box-shadow: var(--stitch-module-shadow);
 }
 
+.design-stitch .contact-prix-teaser {
+  background: var(--stitch-bg-low);
+  border-top: 1px solid var(--stitch-outline);
+  color: var(--stitch-on-surface);
+}
+
+.design-stitch .contact-prix-teaser__list {
+  border-color: var(--stitch-ring-strong);
+  background: var(--stitch-surface, rgba(255, 255, 255, 0.04));
+}
+
+.design-stitch .contact-prix-teaser__list li {
+  border-bottom-color: var(--stitch-outline);
+}
+
+.design-stitch .contact-prix-teaser__list span {
+  color: var(--stitch-on-variant);
+}
+
+.design-stitch .contact-prix-teaser__note {
+  color: var(--stitch-on-variant);
+}
+
+.design-stitch .contact-prix-teaser__actions a {
+  color: var(--color-link, #ff4d52);
+}
+
 .design-stitch.conversion-page .pricing-section,
 .design-stitch.conversion-page .reviews-section {
   background: var(--stitch-bg-low);
