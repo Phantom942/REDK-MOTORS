@@ -11,7 +11,11 @@ on:
     branches: [main]
     paths:
       - "workers/response-headers/**"
+      - "workers/redkmotors-fr-redirect-kv.js"
       - "_headers"
+
+permissions:
+  contents: read
 
 jobs:
   deploy-headers:
