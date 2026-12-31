@@ -75,17 +75,11 @@ jobs:
     needs: review-sync-gate
     if: needs.review-sync-gate.result == 'success' && needs.review-sync-gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
-    outputs:
-      built_sha: ${{ steps.built.outputs.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
-
-      - name: SHA construit
-        id: built
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -119,20 +113,6 @@ jobs:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
         run: node scripts/ops-build-report.js
 
-      - name: Enregistrer le compteur avis synchronisé
-        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'workflow_run') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
-        run: |
-          mkdir -p .ci
-          node -p "require('./src/_data/site.json').googleReviews.count" > .ci/review-count.txt
-          echo "Compteur avis du build : $(cat .ci/review-count.txt)"
-
-      - name: Upload compteur avis
-        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'workflow_run') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
-        uses: actions/upload-artifact@v5
-        with:
-          name: synced-review-count
-          path: .ci/review-count.txt
-
       - name: Test migration blog redirects (mapping + HTML)
         run: npm run test:blog-migration
 
@@ -148,16 +128,6 @@ jobs:
       - name: Test GTM GA4 page_view (Playwright, réseau + conteneur publié)
         run: npm run test:gtm-pageview
 
-      - name: Setup Pages
-        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'workflow_run') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'workflow_run') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
   deploy:
     if: (github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'workflow_run') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     environment:
@@ -166,34 +136,50 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     outputs:
-      published: ${{ steps.fresh.outputs.fresh }}
+      published: "true"
+      published_sha: ${{ steps.tip.outputs.sha }}
     concurrency:
       group: pages-production-deploy
       cancel-in-progress: false
     steps:
+      # Toujours publier la pointe de main au moment du verrou.
+      # Un job plus ancien peut annuler un deploy plus récent encore en attente :
+      # s'il republiait son propre artefact, ou s'il sautait la publication,
+      # la pointe de main resterait hors ligne.
       - name: Checkout main
         uses: actions/checkout@v5
         with:
           ref: main
-          fetch-depth: 1
 
-      - name: Ignorer un artefact obsolète
-        id: fresh
+      - name: SHA publié
+        id: tip
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
         env:
-          BUILT_SHA: ${{ needs.build.outputs.built_sha }}
-        run: |
-          set -euo pipefail
-          tip=$(git rev-parse HEAD)
-          if [ "$tip" != "$BUILT_SHA" ]; then
-            echo "main est à ${tip}, artefact construit sur ${BUILT_SHA} — déploiement ignoré."
-            echo "fresh=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "fresh=true" >> "$GITHUB_OUTPUT"
-          fi
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACES_PLACE_ID: ${{ secrets.GOOGLE_PLACES_PLACE_ID }}
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        if: steps.fresh.outputs.fresh == 'true'
         uses: actions/deploy-pages@v4
 
   smoke-test:
@@ -204,22 +190,12 @@ jobs:
       - name: Checkout (compteur avis pour smoke)
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
-
-      - name: Compteur avis issu du build
-        uses: actions/download-artifact@v5
-        with:
-          name: synced-review-count
-          path: .ci
+          ref: ${{ needs.deploy.outputs.published_sha }}
 
       - name: Smoke test URLs en production
         run: |
           set -e
-          if [ -f .ci/review-count.txt ]; then
-            REVIEW_COUNT=$(tr -d '[:space:]' < .ci/review-count.txt)
-          else
-            REVIEW_COUNT=$(node -p "require('./src/_data/site.json').googleReviews.count")
-          fi
+          REVIEW_COUNT=$(node -p "require('./src/_data/site.json').googleReviews.count")
           echo "Smoke — compteur avis attendu : ${REVIEW_COUNT}"
           sleep 30
           URLS=(
