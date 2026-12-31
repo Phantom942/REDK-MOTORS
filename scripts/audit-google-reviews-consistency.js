@@ -77,6 +77,13 @@ for (const file of files) {
 
 ok(`Aucun compteur obsolète 42/45/51 avis (référence propriétaire/site = ${EXPECTED_COUNT}, note ${ratingLabel}/5)`);
 
+const description = String(site.description || '');
+if (!description.includes(`${ratingLabel}/5 · ${EXPECTED_COUNT} avis Google`)) {
+  fail(`site.description n’affiche pas « ${ratingLabel}/5 · ${EXPECTED_COUNT} avis Google »`);
+} else {
+  ok('description site alignée sur le compteur');
+}
+
 if (failed) {
   console.error(`\nAudit avis Google : ${failed} échec(s)`);
   process.exit(1);

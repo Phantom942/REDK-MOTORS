@@ -7,10 +7,12 @@ Guide pour **lot ops** : CI deploy, secrets, réindexation, vérifs locales.
 Fichier : `.github/workflows/deploy.yml`  
 Déclenchement : **push sur `main`**, PR (build seulement), ou **workflow_dispatch**.
 
+Le compteur d’avis est mis à jour à part, tous les jours à **08:00 Europe/Paris**, par `.github/workflows/sync-google-review-count.yml`. Ce job lit la fiche Google publique, écrit le nombre dans `site.json` et `googleReviews.json`, commit, push `main`, puis relance le deploy.
+
 | Job | Quand | Rôle |
 |-----|--------|------|
 | **build** | Toujours | audit, build, tests GTM/conversions |
-| **deploy** | push `main` | GitHub Pages |
+| **deploy** | push `main`, dispatch, cron | GitHub Pages |
 | **smoke-test** | après deploy | prod URLs, llms, robots, cookies GTM |
 | **indexnow** | après smoke | ping Bing/Yandex etc. (continue-on-error) |
 
@@ -24,7 +26,8 @@ Déclenchement : **push sur `main`**, PR (build seulement), ou **workflow_dispat
 | `GOOGLE_PLACES_PLACE_ID` | Non | Surcharge `ChIJ…` dans `site.json` si besoin |
 
 Sans `GOOGLE_PLACES_API_KEY` : le build garde les valeurs **commitées** (`site.json` / `googleReviews.json`).  
-Après changement manuel du compteur (ex. 51 avis), **commit + push `main`**.
+La mise à jour quotidienne **ne dépend pas** de cette clé. Si la fiche publique ne peut pas être lue, le job de 08:00 échoue et le dépôt reste inchangé.  
+Après changement manuel du compteur, **commit + push `main`**.
 
 ### Créer la clé Places API
 
@@ -63,7 +66,8 @@ URLs prioritaires : `src/_data/indexationPriority.js` (garage Ivry, diagnostic, 
 |----------|--------|
 | `npm run ops:check` | Vérif prod (IndexNow, GEO, garage) + liste secrets |
 | `npm run ops:report` | Après `npm run build` — cohérence avis + fichiers `_site` |
-| `npm run google:reviews` | Sync avis si `GOOGLE_PLACES_API_KEY` en env |
+| `npm run google:reviews:public` | Lit le nombre d’avis sur la fiche Google publique |
+| `npm run google:reviews` | Sync Places optionnelle si `GOOGLE_PLACES_API_KEY` en env |
 | `npm run post-deploy` | IndexNow + headers prod |
 
 ---

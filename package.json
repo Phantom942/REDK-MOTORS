@@ -6,6 +6,8 @@
     "check:hours": "node scripts/check-hours.js",
     "build": "npm run check:hours && node scripts/sync-google-reviews.js && node -e \"require('fs').rmSync('_site',{recursive:true,force:true});\" && eleventy && node scripts/generate-legacy-redirects.js && node scripts/minify.js",
     "google:reviews": "node scripts/sync-google-reviews.js",
+    "google:reviews:public": "node scripts/read-google-public-reviews.js",
+    "test:google-public-reviews": "node scripts/test-google-public-reviews.js",
     "serve": "eleventy --serve",
     "dev": "eleventy --serve",
     "fonts:setup": "node scripts/setup-local-fonts.js",
