@@ -23,8 +23,52 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Le sync quotidien réussit aussi hors créneau et quand le compteur est inchangé.
+  # Un push GITHUB_TOKEN ne relance pas ce workflow : on ne republie que si main
+  # a avancé et que les fichiers d'avis ont changé depuis le SHA de départ du sync.
+  review-sync-gate:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.decide.outputs.proceed }}
+    steps:
+      - name: Checkout main
+        if: github.event_name == 'workflow_run'
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Décider si le compteur avis a changé
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" != "workflow_run" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          current=$(git rev-parse HEAD)
+          if [ "$current" = "$RUN_HEAD_SHA" ]; then
+            echo "main inchangé depuis le début du sync — pas de redéploiement."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$RUN_HEAD_SHA" "$current")
+          echo "Fichiers modifiés depuis le sync :"
+          echo "$changed"
+          if printf '%s\n' "$changed" | grep -Eq '^(src/_data/site\.json|src/_data/googleReviews\.json)$'; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "main a avancé sans changement des fichiers d'avis — le push concerné déploie déjà."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: review-sync-gate
+    if: needs.review-sync-gate.result == 'success' && needs.review-sync-gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

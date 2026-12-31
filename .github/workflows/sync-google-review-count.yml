@@ -2,7 +2,7 @@
 # l'écrit dans les fichiers du badge, commit et push sur main.
 # GitHub cron est en UTC : 07:00 UTC = 08:00 CET, 06:00 UTC = 08:00 CEST.
 # Un push fait avec GITHUB_TOKEN ne relance pas Deploy.
-# Deploy to GitHub Pages se relance via workflow_run après un succès de ce workflow.
+# Deploy to GitHub Pages se relance via workflow_run, et seulement si ce job a poussé le compteur.
 name: Sync Google review count
 
 on:
