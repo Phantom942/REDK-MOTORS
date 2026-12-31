@@ -5,7 +5,7 @@ Guide pour **lot ops** : CI deploy, secrets, réindexation, vérifs locales.
 ## Workflow principal
 
 Fichier : `.github/workflows/deploy.yml`  
-Déclenchement : **push sur `main`**, PR (build seulement), **workflow_dispatch**, ou **cron quotidien** (`15 6 * * *` UTC) pour relire la fiche Google.
+Déclenchement : **push sur `main`**, PR (build seulement), **workflow_dispatch**, ou **cron quotidien** (`15 6 * * *` UTC) pour relire la fiche Google. Le cron a son propre groupe de concurrence : il n’annule pas un deploy déclenché par un push.
 
 | Job | Quand | Rôle |
 |-----|--------|------|
