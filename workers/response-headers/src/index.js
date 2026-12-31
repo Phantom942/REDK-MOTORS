@@ -4,8 +4,13 @@
  */
 export default {
   async fetch(request) {
-    const response = await fetch(request);
     const url = new URL(request.url);
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const response = await fetch(request);
     const path = url.pathname;
     const headers = new Headers(response.headers);
 

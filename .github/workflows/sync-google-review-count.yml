@@ -1,7 +1,8 @@
 # Tous les jours à 08:00 Europe/Paris : lit le nombre d'avis public Google,
 # l'écrit dans les fichiers du badge, commit et push sur main.
 # GitHub cron est en UTC : 07:00 UTC = 08:00 CET, 06:00 UTC = 08:00 CEST.
-# Un push fait avec GITHUB_TOKEN ne relance pas Deploy : le workflow le déclenche ensuite.
+# Un push fait avec GITHUB_TOKEN ne relance pas Deploy.
+# Deploy to GitHub Pages se relance via workflow_run, et seulement si ce job a poussé le compteur.
 name: Sync Google review count
 
 on:
@@ -12,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: google-review-count
@@ -78,9 +78,3 @@ jobs:
           git commit -m "fix(avis): aligner le compteur Google sur ${COUNT} avis"
           git push origin HEAD:main
           echo "changed=1" >> "$GITHUB_OUTPUT"
-
-      - name: Republier le site
-        if: steps.slot.outputs.run == '1' && steps.push.outputs.changed == '1'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run "Deploy to GitHub Pages" --ref main

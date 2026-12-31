@@ -63,6 +63,12 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // Pas de HSTS ici : d'abord forcer HTTPS, ensuite seulement ajouter HSTS.
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
+
     // Fichiers racine Google Search Console : ne jamais rediriger
     if (/^\/google[a-f0-9]+\.html$/i.test(path)) {
       return fetchWithHeaders(request, path);
