@@ -22,7 +22,8 @@
 
 ## Secrets GitHub (optionnel)
 
-- [ ] `GOOGLE_PLACES_API_KEY` + `GOOGLE_PLACES_PLACE_ID` → avis/note à jour à chaque build
+- [ ] `GOOGLE_PLACES_API_KEY` (Places API New autorisée, clé serveur) → avis/note à jour à chaque build et chaque jour
+- [ ] Logs Deploy : `sync-google-reviews: OK` (un `HTTP 403` = la clé n’appelle pas Places)
 
 ## FormSubmit
 

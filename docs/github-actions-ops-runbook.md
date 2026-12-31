@@ -5,12 +5,12 @@ Guide pour **lot ops** : CI deploy, secrets, réindexation, vérifs locales.
 ## Workflow principal
 
 Fichier : `.github/workflows/deploy.yml`  
-Déclenchement : **push sur `main`**, PR (build seulement), ou **workflow_dispatch**.
+Déclenchement : **push sur `main`**, PR (build seulement), **workflow_dispatch**, ou **cron quotidien** (`15 6 * * *` UTC) pour relire la fiche Google.
 
 | Job | Quand | Rôle |
 |-----|--------|------|
 | **build** | Toujours | audit, build, tests GTM/conversions |
-| **deploy** | push `main` | GitHub Pages |
+| **deploy** | push `main`, dispatch, cron | GitHub Pages |
 | **smoke-test** | après deploy | prod URLs, llms, robots, cookies GTM |
 | **indexnow** | après smoke | ping Bing/Yandex etc. (continue-on-error) |
 
@@ -24,7 +24,8 @@ Déclenchement : **push sur `main`**, PR (build seulement), ou **workflow_dispat
 | `GOOGLE_PLACES_PLACE_ID` | Non | Surcharge `ChIJ…` dans `site.json` si besoin |
 
 Sans `GOOGLE_PLACES_API_KEY` : le build garde les valeurs **commitées** (`site.json` / `googleReviews.json`).  
-Après changement manuel du compteur (ex. 51 avis), **commit + push `main`**.
+Le cron quotidien exige une sync Places réussie (`GOOGLE_REVIEWS_SYNC_STRICT=1`) : s’il échoue, corriger la clé / Places API (New) puis relancer **Deploy**.  
+Après changement manuel du compteur, **commit + push `main`**.
 
 ### Créer la clé Places API
 

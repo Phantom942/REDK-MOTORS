@@ -21,6 +21,19 @@ const REVIEW_PAGES = path.join(ROOT, 'src', '_data', 'reviewPages.js');
 
 const API_KEY = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
 const PLACE_ID_ENV = (process.env.GOOGLE_PLACES_PLACE_ID || '').trim();
+const STRICT = process.env.GOOGLE_REVIEWS_SYNC_STRICT === '1';
+
+function keepStaticOrFail(message) {
+  if (STRICT) {
+    console.error(`sync-google-reviews: ${message}`);
+    process.exit(1);
+  }
+  const line = `sync-google-reviews: ${message}`;
+  if (process.env.GITHUB_ACTIONS) {
+    console.log(`::warning::${line}`);
+  }
+  console.warn(line);
+}
 
 function reviewText(review) {
   if (!review || !review.text) return '';
@@ -154,7 +167,7 @@ async function fetchPlaceReviews(placeId) {
 
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`place details HTTP ${response.status}: ${body.slice(0, 300)}`);
+    throw new Error(`place details HTTP ${response.status}: ${body.slice(0, 800)}`);
   }
 
   return response.json();
@@ -162,14 +175,14 @@ async function fetchPlaceReviews(placeId) {
 
 async function main() {
   if (!API_KEY) {
-    console.log('sync-google-reviews: pas de GOOGLE_PLACES_API_KEY — avis statiques conservés.');
+    keepStaticOrFail('pas de GOOGLE_PLACES_API_KEY — avis statiques conservés.');
     return;
   }
 
   const site = JSON.parse(fs.readFileSync(SITE_JSON, 'utf8'));
   const placeId = PLACE_ID_ENV || (site.googleReviews.placeId || '').trim();
   if (!placeId) {
-    console.warn('sync-google-reviews: Place ID manquant — avis statiques conservés.');
+    keepStaticOrFail('Place ID manquant — avis statiques conservés.');
     return;
   }
 
@@ -178,7 +191,7 @@ async function main() {
   try {
     const place = await fetchPlaceReviews(placeId);
     if (!(place.reviews || []).length && place.userRatingCount == null && place.rating == null) {
-      console.warn('sync-google-reviews: réponse API vide — fichiers conservés.');
+      keepStaticOrFail('réponse API vide — fichiers conservés.');
       return;
     }
 
@@ -189,7 +202,7 @@ async function main() {
       `sync-google-reviews: OK — note ${payload.rating}/5, ${payload.count} avis (pool curaté ${payload.reviews.length} cartes, +${payload.appended} nouveaux).`,
     );
   } catch (err) {
-    console.warn('sync-google-reviews: échec —', err.message, '(avis statiques conservés)');
+    keepStaticOrFail(`échec — ${err.message} (avis statiques conservés)`);
   }
 }
 

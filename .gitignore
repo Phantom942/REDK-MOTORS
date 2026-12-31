@@ -31,6 +31,7 @@ node_modules/
 dist/
 build/
 _site/
+.ci/
 
 # Artefacts locaux (audit / exports)
 lighthouse-*.json
