@@ -119,6 +119,13 @@ try {
   fail("Sync avis — test conservation en échec");
 }
 
+try {
+  execSync("node scripts/test-google-public-reviews.js", { cwd: root, stdio: "inherit" });
+  ok("Avis Google — lecture publique fail-closed");
+} catch {
+  fail("Avis Google — test lecture publique en échec");
+}
+
 console.log("");
 if (failed) {
   console.error(`Audit code : ${failed} échec(s)`);

@@ -26,11 +26,16 @@ const existing = JSON.parse(
 );
 const site = JSON.parse(fs.readFileSync(path.join(root, 'src/_data/site.json'), 'utf8'));
 
-assert.strictEqual(existing.count, 61);
-assert.strictEqual(existing.rating, 4.9);
-assert.strictEqual(site.googleReviews.count, 61);
-assert.strictEqual(site.googleReviews.rating, 4.9);
-ok('référence actuelle 61 / 4.9 alignée site + googleReviews.json');
+assert.strictEqual(existing.count, site.googleReviews.count);
+assert.strictEqual(existing.rating, site.googleReviews.rating);
+assert.ok(Number.isInteger(site.googleReviews.count) && site.googleReviews.count > 0);
+assert.ok(Number.isFinite(site.googleReviews.rating) && site.googleReviews.rating >= 1 && site.googleReviews.rating <= 5);
+const ratingLabel = String(site.googleReviews.rating).replace('.', ',');
+assert.match(
+  site.description,
+  new RegExp(`${ratingLabel.replace('.', '\\.')}\\/5 · ${site.googleReviews.count} avis Google`),
+);
+ok(`référence actuelle ${site.googleReviews.count} / ${site.googleReviews.rating} alignée site + googleReviews.json`);
 
 const required = requiredAuthorsFromReviewPages();
 assert.ok(required.length > 5, 'reviewPages doit lister des auteurs');

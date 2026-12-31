@@ -1,96 +1,61 @@
-# Synchroniser les avis Google (build / local)
+# Synchroniser les avis Google
 
-Le script `scripts/sync-google-reviews.js` met à jour :
+Le badge et les pages lisent le nombre d’avis **dans le code**, pas via un widget API :
 
-- `src/_data/googleReviews.json` (note, nombre d’avis, jusqu’à N extraits)  
 - `src/_data/site.json` → `googleReviews.rating` et `googleReviews.count`
+- `src/_data/googleReviews.json` → les mêmes champs
 
-Il est exécuté **automatiquement** au début de `npm run build`. Sans clé API, le build conserve les fichiers statiques (comportement silencieux).
+`src/_includes/google-reviews-badge.njk` affiche `site.googleReviews`.
 
-## Prérequis Google Cloud
+## Mise à jour quotidienne (source de vérité)
 
-1. Projet Google Cloud avec **Places API (New)** activée.  
-2. Clé API restreinte (IP CI + votre IP dev, ou secret GitHub uniquement).  
-3. **Ne jamais** commiter la clé ni l’exposer côté navigateur.
+Le workflow **Sync Google review count** tourne tous les jours à **08:00 Europe/Paris**.
 
-Place ID RED-K MOTORS (déjà dans `site.json`) :
+GitHub Actions ne planifie qu’en UTC. Le workflow se déclenche à `06:00` et `07:00` UTC, puis ne continue que si l’heure à Paris est 08. Pour changer l’heure, modifier ces crons et le contrôle `08` dans `.github/workflows/sync-google-review-count.yml`.
+
+À 08:00, le job :
+
+1. lit la fiche Google publique de RED-K Motors (Place ID `ChIJd1Lv-zdz5kcRFt1G98zTvOY`, 9 rue Michelet) ;
+2. exige le Place ID, l’identifiant Maps, le nom et l’adresse, plus un libellé « N avis » qui concorde avec le compteur numérique ;
+3. écrit ce nombre réel dans les deux fichiers de données ;
+4. commit et push sur `main` ;
+5. relance **Deploy to GitHub Pages**, parce qu’un push fait avec `GITHUB_TOKEN` ne redéclenche pas le déploiement tout seul.
+
+Si la page publique est bloquée, derrière un consentement, ou illisible, le job **échoue** et les fichiers restent inchangés. Aucun chiffre n’est inventé ni arrondi. Le job ne se connecte pas à Google et ne contourne pas un blocage.
+
+Commande locale (lecture seule) :
+
+```bash
+npm run google:reviews:public
+```
+
+Écriture locale des fichiers, sans commit :
+
+```bash
+node scripts/read-google-public-reviews.js --write
+```
+
+Test du parseur : `npm run test:google-public-reviews`.
+
+## Sync Places API au build (optionnelle)
+
+`scripts/sync-google-reviews.js` peut encore tourner au début de `npm run build` si `GOOGLE_PLACES_API_KEY` est défini. Ce n’est **pas** le mécanisme quotidien. Sans clé, ou si Places répond `HTTP 403`, le build garde les valeurs commitées.
+
+Le pool d’avis de `googleReviews.json` n’est jamais remplacé par cette sync optionnelle.
+
+Place ID :
 
 ```text
 ChIJd1Lv-zdz5kcRFt1G98zTvOY
 ```
 
-## Variables d’environnement
+## Mise à jour manuelle
 
-| Variable | Obligatoire | Description |
-|----------|-------------|-------------|
-| `GOOGLE_PLACES_API_KEY` | Oui pour sync | Clé serveur Places API (New) |
-| `GOOGLE_PLACES_PLACE_ID` | Non | Surcharge le Place ID de `site.json` |
+Éditer :
 
-## Commandes
-
-```powershell
-cd "REDK-MOTORS"
-$env:GOOGLE_PLACES_API_KEY = "VOTRE_CLE"
-npm run google:reviews
-```
-
-Ou build complet :
-
-```powershell
-$env:GOOGLE_PLACES_API_KEY = "VOTRE_CLE"
-npm run build
-```
-
-Sortie attendue :
-
-```text
-sync-google-reviews: OK — note 4.9/5, 53 avis (pool curaté N cartes, +K nouveaux).
-```
-
-**Important :** le pool d’avis de `googleReviews.json` (auteurs utilisés par `reviewPages.js` pour les témoignages) n’est **jamais remplacé** par le slice API. La sync met à jour `rating` / `count` et peut **ajouter** de nouveaux auteurs absents du pool ; les textes déjà sélectionnés sont conservés.
-
-Test de non-régression : `npm run test:sync-reviews`.
-
-## GitHub Actions
-
-Le workflow **Deploy to GitHub Pages** injecte déjà :
-
-- `GOOGLE_PLACES_API_KEY`
-- `GOOGLE_PLACES_PLACE_ID`
-
-Il tourne au **push sur `main`**, en **workflow_dispatch**, et **chaque jour** (cron `15 6 * * *` UTC). Le run planifié republie le site avec la note et le nombre d’avis lus sur Places API. Si la clé est absente ou si Places refuse l’appel, ce run planifié **échoue** : le site en production n’est pas republié avec un compteur inventé.
-
-Un push `main` continue de déployer le contenu même si Places échoue ; le log affiche alors un warning et conserve les valeurs Git.
-
-### Ajouter les secrets (une fois)
-
-1. Ouvrir le dépôt GitHub → **Settings** → **Secrets and variables** → **Actions**.
-2. **New repository secret** :
-   - Nom : `GOOGLE_PLACES_API_KEY` — valeur : clé API **serveur** (Places API New), jamais une clé « navigateur ».
-   - (Optionnel) `GOOGLE_PLACES_PLACE_ID` = `ChIJd1Lv-zdz5kcRFt1G98zTvOY` si vous devez surcharger `site.json`.
-3. Dans Google Cloud : activer **Places API (New)** sur le projet de la clé, facturation active, restriction d’API = Places API (New) uniquement, **pas** de restriction par referrer HTTP (GitHub Actions n’envoie pas de referrer).
-4. Relancer un workflow **Deploy** : le job build exécute `sync-google-reviews.js` avant Eleventy.
-5. Contrôle : dans les logs du build, chercher `sync-google-reviews: OK`. Un `HTTP 403` signifie que la clé n’a pas le droit d’appeler Places API (New).
-
-Sans secret, le déploiement continue avec les valeurs commitées dans le repo.  
-Runbook complet : **`docs/github-actions-ops-runbook.md`**. Checklist propriétaire : **`docs/checklist-proprietaire-seo-ops.md`**.
-
-Après build CI : `scripts/ops-build-report.js` vérifie cohérence count + fichiers GEO + clé IndexNow.
-
-## Dépannage
-
-| Message | Cause probable |
-|---------|----------------|
-| `pas de GOOGLE_PLACES_API_KEY` | Normal — pas de sync |
-| `HTTP 403` | Places API (New) non activée, facturation absente, ou clé restreinte (API / referrer) |
-| `HTTP 404` | Place ID invalide |
-| `aucun avis retourné` | Field mask / quota — vérifier console Google |
-
-## Mise à jour manuelle (sans API)
-
-Éditer directement :
-
-- `src/_data/site.json` → `googleReviews.count`, `googleReviews.rating`  
-- `src/_data/googleReviews.json` → mêmes champs + tableau `reviews` pour les citations affichées
+- `src/_data/site.json` → `googleReviews.count`, `googleReviews.rating`, et la description `N avis Google`
+- `src/_data/googleReviews.json` → les mêmes `count` / `rating`
 
 Puis commit + déploiement.
+
+Voir aussi : `docs/github-actions-ops-runbook.md`, `docs/checklist-proprietaire-seo-ops.md`.

@@ -5,7 +5,9 @@ Guide pour **lot ops** : CI deploy, secrets, réindexation, vérifs locales.
 ## Workflow principal
 
 Fichier : `.github/workflows/deploy.yml`  
-Déclenchement : **push sur `main`**, PR (build seulement), **workflow_dispatch**, ou **cron quotidien** (`15 6 * * *` UTC) pour relire la fiche Google. Le cron a son propre groupe de concurrence : il n’annule pas un deploy déclenché par un push.
+Déclenchement : **push sur `main`**, PR (build seulement), ou **workflow_dispatch**.
+
+Le compteur d’avis est mis à jour à part, tous les jours à **08:00 Europe/Paris**, par `.github/workflows/sync-google-review-count.yml`. Ce job lit la fiche Google publique, écrit le nombre dans `site.json` et `googleReviews.json`, commit, push `main`, puis relance le deploy.
 
 | Job | Quand | Rôle |
 |-----|--------|------|
@@ -24,7 +26,7 @@ Déclenchement : **push sur `main`**, PR (build seulement), **workflow_dispatch*
 | `GOOGLE_PLACES_PLACE_ID` | Non | Surcharge `ChIJ…` dans `site.json` si besoin |
 
 Sans `GOOGLE_PLACES_API_KEY` : le build garde les valeurs **commitées** (`site.json` / `googleReviews.json`).  
-Le cron quotidien exige une sync Places réussie (`GOOGLE_REVIEWS_SYNC_STRICT=1`) : s’il échoue, corriger la clé / Places API (New) puis relancer **Deploy**.  
+La mise à jour quotidienne **ne dépend pas** de cette clé. Si la fiche publique ne peut pas être lue, le job de 08:00 échoue et le dépôt reste inchangé.  
 Après changement manuel du compteur, **commit + push `main`**.
 
 ### Créer la clé Places API
@@ -64,7 +66,8 @@ URLs prioritaires : `src/_data/indexationPriority.js` (garage Ivry, diagnostic, 
 |----------|--------|
 | `npm run ops:check` | Vérif prod (IndexNow, GEO, garage) + liste secrets |
 | `npm run ops:report` | Après `npm run build` — cohérence avis + fichiers `_site` |
-| `npm run google:reviews` | Sync avis si `GOOGLE_PLACES_API_KEY` en env |
+| `npm run google:reviews:public` | Lit le nombre d’avis sur la fiche Google publique |
+| `npm run google:reviews` | Sync Places optionnelle si `GOOGLE_PLACES_API_KEY` en env |
 | `npm run post-deploy` | IndexNow + headers prod |
 
 ---

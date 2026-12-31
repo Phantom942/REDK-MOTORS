@@ -1,0 +1,86 @@
+# Tous les jours à 08:00 Europe/Paris : lit le nombre d'avis public Google,
+# l'écrit dans les fichiers du badge, commit et push sur main.
+# GitHub cron est en UTC : 07:00 UTC = 08:00 CET, 06:00 UTC = 08:00 CEST.
+# Un push fait avec GITHUB_TOKEN ne relance pas Deploy : le workflow le déclenche ensuite.
+name: Sync Google review count
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: google-review-count
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: github.repository == 'Phantom942/REDK-MOTORS'
+    steps:
+      - name: Créneau 08:00 Europe/Paris
+        id: slot
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(TZ=Europe/Paris date +%H)
+          echo "Heure Europe/Paris : ${hour}"
+          if [ "$hour" = "08" ]; then
+            echo "run=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "Hors créneau 08:00 Europe/Paris — ce déclenchement GitHub ne met pas à jour le compteur."
+            echo "run=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout main
+        if: steps.slot.outputs.run == '1'
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Setup Node
+        if: steps.slot.outputs.run == '1'
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Lire la fiche Google publique
+        if: steps.slot.outputs.run == '1'
+        run: node scripts/read-google-public-reviews.js --write
+
+      - name: Commit et push du compteur
+        id: push
+        if: steps.slot.outputs.run == '1'
+        run: |
+          set -euo pipefail
+          git add src/_data/site.json src/_data/googleReviews.json
+          if git diff --cached --quiet; then
+            echo "Compteur déjà à jour — aucun commit."
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          unexpected=$(git diff --cached --name-only | grep -Ev '^(src/_data/site.json|src/_data/googleReviews.json)$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::Le job quotidien ne doit modifier que les fichiers d'avis."
+            echo "$unexpected"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          COUNT=$(node -p "require('./src/_data/site.json').googleReviews.count")
+          git commit -m "fix(avis): aligner le compteur Google sur ${COUNT} avis"
+          git push origin HEAD:main
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+
+      - name: Republier le site
+        if: steps.slot.outputs.run == '1' && steps.push.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run "Deploy to GitHub Pages" --ref main

@@ -20,10 +20,11 @@
 - [ ] Marquer ces événements comme **conversions** dans GA4
 - [ ] Checklist détaillée : `docs/seo-local-phase2-30jours.md`
 
-## Secrets GitHub (optionnel)
+## Avis Google
 
-- [ ] `GOOGLE_PLACES_API_KEY` (Places API New autorisée, clé serveur) → avis/note à jour à chaque build et chaque jour
-- [ ] Logs Deploy : `sync-google-reviews: OK` (un `HTTP 403` = la clé n’appelle pas Places)
+- [ ] Après merge : le workflow **Sync Google review count** tourne à 08:00 Europe/Paris
+- [ ] Si ce job est rouge : la fiche publique n’a pas pu être lue ; le compteur du site n’a pas été modifié
+- [ ] Optionnel : `GOOGLE_PLACES_API_KEY` peut encore synchroniser au build, sans être requis pour le job quotidien
 
 ## FormSubmit
 

@@ -8,9 +8,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    # Tous les jours 06:15 UTC — relit la fiche Google et republie si la clé Places répond.
-    - cron: "15 6 * * *"
 
 permissions:
   contents: read
@@ -18,9 +15,8 @@ permissions:
   id-token: write
 
 concurrency:
-  # Groupes séparés par événement : un cron ne doit pas annuler un push main en cours.
   group: pages-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -48,8 +44,6 @@ jobs:
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
           GOOGLE_PLACES_PLACE_ID: ${{ secrets.GOOGLE_PLACES_PLACE_ID }}
-          # Planifié : échec Places = job rouge (pas de republication d'un compteur périmé en silence).
-          GOOGLE_REVIEWS_SYNC_STRICT: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: npm run build
 
       - name: Audit sitemap (post-build)
