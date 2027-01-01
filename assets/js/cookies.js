@@ -83,21 +83,16 @@
     banner.innerHTML = `
       <div class="cookie-banner__inner">
         <div class="cookie-banner__content">
-          <h2 id="cookie-banner-title" class="cookie-banner__title">🍪 Cookies</h2>
+          <h2 id="cookie-banner-title" class="cookie-banner__title">Cookies</h2>
           <p class="cookie-banner__text">
-            Nous utilisons des cookies pour améliorer votre expérience sur notre site. 
-            Certains sont nécessaires au fonctionnement du site, d'autres nous aident à analyser 
-            l'utilisation du site ou à vous proposer des contenus personnalisés.
-          </p>
-          <p class="cookie-banner__text">
-<a href="/confidentialite/">Politique de confidentialité</a> •
-            <a href="/cookies/">Politique de cookies</a>
+            Cookies de mesure et de pub seulement avec votre accord.
+            <a href="/cookies/">En savoir plus</a>
           </p>
         </div>
         <div class="cookie-banner__actions">
-          <button id="cookie-accept-all" class="btn btn--primary cookie-banner__btn">Tout accepter</button>
-          <button id="cookie-reject-all" class="btn btn--ghost cookie-banner__btn">Refuser</button>
-          <button id="cookie-customize" class="btn btn--ghost cookie-banner__btn">Personnaliser</button>
+          <button id="cookie-accept-all" class="btn btn--primary cookie-banner__btn">Accepter</button>
+          <button id="cookie-reject-all" class="btn cookie-banner__btn cookie-banner__btn--reject">Refuser</button>
+          <button id="cookie-customize" type="button" class="cookie-banner__customize">Personnaliser</button>
         </div>
       </div>
     `;

@@ -2413,8 +2413,15 @@ body.design-stitch a[class*="btn--"] {
 }
 
 .design-stitch .cookie-banner__text,
-.design-stitch .cookie-banner__text a {
+.design-stitch .cookie-banner__text a,
+.design-stitch .cookie-banner__customize {
   color: var(--stitch-on-variant);
+}
+
+.design-stitch .cookie-banner__btn--reject {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
 }
 
 .design-stitch .cookie-customize-panel__inner {

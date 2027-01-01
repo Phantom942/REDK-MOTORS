@@ -4344,8 +4344,30 @@ img[loading="lazy"].loaded {
 
 .cookie-banner__actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.cookie-banner__customize {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.cookie-banner__btn--reject {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
 }
 
 .cookie-banner__btn {
@@ -4387,33 +4409,44 @@ img[loading="lazy"].loaded {
 @media (max-width: 768px) {
   .cookie-banner__inner {
     flex-direction: column;
-    padding: 20px 16px;
-    gap: 16px;
-    text-align: center;
+    padding: 10px 12px 8px;
+    gap: 8px;
+    text-align: left;
   }
 
   .cookie-banner__title {
-    font-size: 16px;
+    font-size: 14px;
+    margin-bottom: 2px;
   }
 
   .cookie-banner__text {
     font-size: 12px;
+    line-height: 1.35;
+    margin-bottom: 0;
   }
 
   .cookie-banner__actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
     gap: 8px;
   }
 
   .cookie-banner__btn {
     width: 100%;
-    padding: 12px 20px;
+    padding: 10px 12px;
     font-size: 14px;
     min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .cookie-banner__customize {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 36px;
+    padding: 4px 0;
   }
 }
 
@@ -4563,9 +4596,10 @@ img[loading="lazy"].loaded {
 /* ========== COOKIE NOTIFICATION ========== */
 .cookie-notification {
   position: fixed;
-  bottom: 30px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  transform: translateX(-50%) translateY(-12px);
   background: var(--color-black);
   color: var(--color-white);
   padding: 14px 28px;
@@ -4586,9 +4620,10 @@ img[loading="lazy"].loaded {
 
 @media (max-width: 768px) {
   .cookie-notification {
+    top: calc(72px + env(safe-area-inset-top, 0px));
     left: 16px;
     right: 16px;
-    transform: translateX(0) translateY(20px);
+    transform: translateX(0) translateY(-12px);
     text-align: center;
     white-space: normal;
     font-size: 13px;
