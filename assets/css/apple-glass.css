@@ -76,6 +76,10 @@ body.design-stitch .back-to-top {
 }
 
 /* Header floats over the page so glass can sample the hero */
+body.design-stitch .cookie-notification {
+  top: calc(var(--ag-header-offset) + 12px + env(safe-area-inset-top, 0px));
+}
+
 body.design-stitch .main-header {
   position: fixed;
   top: 0;
