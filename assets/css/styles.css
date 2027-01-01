@@ -1,31 +1,13 @@
 /* RED-K MOTORS - Styles CSS */
 :root {
-  --color-red: #b31217;
-  --color-red-dark: #8a0e12;
-  --color-red-light: #d41e24;
-  --color-accent: #b31217;
-  --color-link: var(--color-red-light);
-  --color-link-hover: #ff6b6f;
-  --color-black: #1f1f1f;
+  /* Les couleurs viennent de tokens.css, chargé avant cette feuille.
+     Ne pas les redéfinir ici : --color-black y redeviendrait #1f1f1f. */
   --color-gray-dark: #2a2a2a;
   --color-gray: #555;
   --color-gray-light: #ececec;
-  --color-white: #ffffff;
   --font-primary: 'Montserrat', sans-serif;
   --font-secondary: 'Open Sans', sans-serif;
   --cta-sticky-height: 72px;
-  /* Conversion (surchargés par design-stitch) */
-  --conv-bg: #ffffff;
-  --conv-bg-alt: #ececec;
-  --conv-card: #f7f7f7;
-  --conv-card-hover: #ffffff;
-  --conv-text: #1f1f1f;
-  --conv-text-muted: #444;
-  --conv-border: rgba(0, 0, 0, 0.1);
-  --conv-band-bg: #e8e8e8;
-  --conv-band-footer: #1f1f1f;
-  --conv-band-card: #ffffff;
-  --conv-band-footer-card: rgba(255, 255, 255, 0.06);
 }
 
 * {
@@ -201,7 +183,7 @@ p, li, td, th, span, a, h1, h2, h3, h4 {
 
 /* Header */
 .main-header {
-  background: rgba(31, 31, 31, 0.95);
+  background: transparent;
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -1044,7 +1026,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
   z-index: 1;
   overflow: clip;
   pointer-events: none;
-  background: linear-gradient(135deg, var(--color-black) 0%, var(--color-red-dark) 50%, var(--color-red) 100%);
+  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-red-dark) 50%, var(--color-red) 100%);
 }
 
 .hero__img-bg img {
@@ -1436,7 +1418,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
 
 /* Footer */
 .site-footer {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   padding: 60px 0 20px;
 }
@@ -1787,7 +1769,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
 
 /* Trust Bar */
 .trust-bar {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   padding: 30px 0;
 }
 
@@ -1886,7 +1868,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
 /* Launch Offer */
 .launch-offer {
   padding: 60px 0;
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   text-align: center;
 }
@@ -3352,13 +3334,13 @@ body.conversion-page .presta-listing__intro-links a {
 .direct-answer__fact {
   margin: 0;
   padding: 0.75rem 1rem;
-  background: var(--stitch-surface, rgba(31, 31, 35, 0.95));
+  background: var(--color-surface);
   border-radius: 6px;
   border: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
 }
 
 .service-focus--alt .direct-answer__fact {
-  background: var(--stitch-surface-high, var(--stitch-surface, #2a292e));
+  background: var(--color-surface-high);
 }
 
 .direct-answer__fact dt {
@@ -4301,7 +4283,7 @@ img[loading="lazy"].loaded {
   left: 0;
   right: 0;
   z-index: 9998;
-  background: var(--color-black);
+  background: var(--color-bg-low);
   border-top: 2px solid var(--color-red);
   box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.35);
   transform: translateY(0);
@@ -4616,7 +4598,7 @@ img[loading="lazy"].loaded {
   bottom: auto;
   left: 50%;
   transform: translateX(-50%) translateY(-12px);
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   padding: 14px 28px;
   border-radius: 10px;
@@ -4724,7 +4706,7 @@ img[loading="lazy"].loaded {
   padding: 1.25rem 1.35rem;
   border: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
   border-radius: 12px;
-  background: var(--stitch-surface, #1f1f23);
+  background: var(--color-surface);
   display: grid;
   gap: 1.35rem;
 }
@@ -4753,7 +4735,7 @@ img[loading="lazy"].loaded {
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
   border-radius: 10px;
-  background: var(--stitch-bg-low, #1b1b1f);
+  background: var(--color-bg-low);
   color: var(--stitch-on-surface, #e4e1e7);
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -4821,7 +4803,7 @@ img[loading="lazy"].loaded {
   padding: 0.45rem 0.75rem;
   border: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
   border-radius: 999px;
-  background: var(--stitch-bg-low, #1b1b1f);
+  background: var(--color-bg-low);
   color: var(--stitch-on-surface, #e4e1e7);
   font-size: 0.88rem;
   line-height: 1.2;
@@ -5331,7 +5313,7 @@ img[loading="lazy"].loaded {
 .blog-article .article-cta {
   margin-top: 2.75rem;
   padding: 2rem 1.5rem 1.85rem;
-  background: linear-gradient(145deg, #1f1f23 0%, #131317 100%);
+  background: var(--color-surface);
   color: var(--color-white);
   border-radius: 16px;
   text-align: center;
@@ -5419,7 +5401,7 @@ img[loading="lazy"].loaded {
 .blog-article .article-footer {
   padding: 2rem 0 3rem;
   border-top: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
-  background: var(--stitch-bg-low, #1b1b1f);
+  background: var(--color-bg-low);
 }
 
 .blog-article .article-tags {
@@ -5438,7 +5420,7 @@ img[loading="lazy"].loaded {
 .blog-article .article-tags a {
   display: inline-block;
   padding: 0.35rem 0.85rem;
-  background: var(--stitch-surface, #1f1f23);
+  background: var(--color-surface);
   border: 1px solid var(--stitch-outline, rgba(167, 138, 134, 0.15));
   border-radius: 999px;
   color: var(--stitch-primary, #ffb4ab);
@@ -5571,7 +5553,7 @@ img[loading="lazy"].loaded {
 
 .blog-conversion-strip {
   padding: clamp(1.75rem, 4vw, 2.5rem) 0;
-  background: linear-gradient(180deg, rgba(196, 30, 58, 0.1) 0%, var(--color-black) 100%);
+  background: linear-gradient(180deg, rgba(195, 38, 45, 0.1) 0%, var(--color-bg-low) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -5749,7 +5731,7 @@ img[loading="lazy"].loaded {
   padding: clamp(1.1rem, 3vw, 1.5rem);
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: var(--stitch-surface, rgba(255, 255, 255, 0.04));
+  background: var(--color-surface);
 }
 
 .exemple-compare__card--network {
@@ -5758,7 +5740,7 @@ img[loading="lazy"].loaded {
 
 .exemple-compare__card--redk {
   border-color: rgba(196, 30, 58, 0.55);
-  background: linear-gradient(165deg, rgba(196, 30, 58, 0.16) 0%, var(--stitch-surface, rgba(255, 255, 255, 0.05)) 100%);
+  background: linear-gradient(165deg, rgba(195, 38, 45, 0.16) 0%, var(--color-surface) 100%);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 }
 
@@ -5876,7 +5858,7 @@ img[loading="lazy"].loaded {
   gap: 1.25rem;
   padding: clamp(1.25rem, 3vw, 1.75rem);
   border-radius: 14px;
-  background: var(--stitch-surface, rgba(255, 255, 255, 0.04));
+  background: var(--color-surface);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -6609,22 +6591,22 @@ img[loading="lazy"].loaded {
   justify-content: center;
   gap: 0.35rem 0.6rem;
   padding: 0.5rem 0.95rem 0.5rem 1rem;
-  background: #fff;
-  border: 1px solid rgba(60, 64, 67, 0.12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-metal-soft);
   border-radius: 999px;
   text-decoration: none;
-  color: #3c4043;
+  color: var(--color-text);
   font-family: var(--font-secondary);
   font-size: 0.9375rem;
   line-height: 1.25;
-  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+  box-shadow: none;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .google-pill:hover {
-  box-shadow: 0 2px 10px rgba(60, 64, 67, 0.14);
+  box-shadow: none;
   transform: translateY(-1px);
-  color: #3c4043;
+  color: var(--color-text);
 }
 
 .google-pill__stars {
@@ -6640,12 +6622,12 @@ img[loading="lazy"].loaded {
 
 .google-pill__score {
   font-weight: 600;
-  color: #3c4043;
+  color: var(--color-text);
   white-space: nowrap;
 }
 
 .google-pill__count {
-  color: #5f6368;
+  color: var(--color-text-secondary);
   white-space: nowrap;
 }
 
@@ -6967,7 +6949,7 @@ a.review-card__name:hover {
 /* ========== HOOK OFFERS (HOME) ========== */
 
 .hook-offers {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   padding: 28px 0 32px;
 }
@@ -7065,7 +7047,7 @@ a.review-card__name:hover {
 
 .pricing-section {
   padding: 88px 0;
-  background: #f6f6f6;
+  background: var(--color-bg-low);
 }
 
 .pricing-section h2 {
@@ -7102,7 +7084,7 @@ a.review-card__name:hover {
 }
 
 .pricing-table thead th {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   text-align: left;
   padding: 14px 18px;
@@ -7164,7 +7146,7 @@ a.review-card__name:hover {
 }
 
 .pricing-section__actions .btn--secondary.btn--dark:hover {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
 }
 
@@ -7195,7 +7177,7 @@ a.review-card__name:hover {
 /* ========== REASSURANCE STRIP ========== */
 
 .reassurance-strip {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
   padding: 36px 0;
 }
@@ -7257,7 +7239,7 @@ a.review-card__name:hover {
 }
 
 .btn--secondary.btn--dark:hover {
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
 }
 
@@ -7505,7 +7487,7 @@ a.review-card__name:hover {
 
 /* —— Link hub /links/ (style Linktree) —— */
 html:has(.page-link-hub) {
-  background: #050508 !important;
+  background: var(--color-bg) !important;
   height: 100%;
   height: 100dvh;
   overflow: hidden;
@@ -7521,7 +7503,7 @@ html:has(.page-link-hub) {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;
-  background: #050508 !important;
+  background: var(--color-bg) !important;
 }
 
 .page-link-hub .skip-link {
@@ -7536,7 +7518,7 @@ html:has(.page-link-hub) {
   max-width: none;
   height: 100dvh;
   max-height: 100dvh;
-  background: #050508 !important;
+  background: var(--color-bg) !important;
   overflow: hidden;
 }
 
@@ -7561,7 +7543,7 @@ html:has(.page-link-hub) {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #050508;
+  background: var(--color-bg);
 }
 
 /* Ciel étoilé — même stack que phantomdev.fr (static stars + codepen meteors) */
@@ -7580,7 +7562,7 @@ html:has(.page-link-hub) {
 .link-hub__sky-base {
   position: absolute;
   inset: 0;
-  background-color: #050508;
+  background-color: var(--color-bg);
 }
 
 .link-hub__halo {
@@ -7886,9 +7868,9 @@ html:has(.page-link-hub) {
   min-height: 2.85rem;
   padding: 0.7rem 2.75rem;
   border-radius: 999px;
-  background: #fff;
-  border: none;
-  color: #111;
+  background: var(--color-surface);
+  border: 1px solid var(--color-metal-soft);
+  color: var(--color-text);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.95rem;
@@ -7904,8 +7886,8 @@ html:has(.page-link-hub) {
   .link-hub__btn:focus-visible {
     transform: scale(1.02);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    background: #f7f7f8;
-    color: #111;
+    background: var(--color-surface-high);
+    color: var(--color-text);
   }
 
   .link-hub__btn--featured:hover,
@@ -8095,11 +8077,11 @@ html:has(.page-link-hub) {
 
 .upcoming-pro {
   padding: 72px 0 88px;
-  background: var(--color-white);
+  background: var(--color-bg);
 }
 
 .upcoming-pro--muted {
-  background: #f6f6f6;
+  background: var(--color-bg-low);
 }
 
 .upcoming-pro__inner {
@@ -8191,7 +8173,7 @@ html:has(.page-link-hub) {
     margin-bottom: 12px;
     border-radius: 16px;
     overflow-x: clip;
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--color-metal-soft);
     box-shadow: 0 4px 22px rgba(0, 0, 0, 0.07);
   }
 
@@ -8211,51 +8193,51 @@ html:has(.page-link-hub) {
   }
 
   .pricing-section {
-    background: #ffffff !important;
+    background: var(--color-bg-low) !important;
   }
 
   .appointment,
   .appointment--final {
-    background: #ffffff;
+    background: var(--color-bg);
   }
 
   .services.services--buckets {
-    background: #ffffff;
+    background: var(--color-bg);
   }
 
   .services-links.services-links--compact {
-    background: #ffffff;
+    background: var(--color-bg-low);
   }
 
   .reviews-section {
-    background: #ffffff;
+    background: var(--color-bg);
   }
 
   .pricing-section__intro,
   .pricing-section__disclaimer {
-    color: #333 !important;
+    color: var(--color-text-secondary) !important;
   }
 
   .pricing-section__intro strong {
-    color: #1f1f1f !important;
+    color: var(--color-text) !important;
   }
 
   .reviews-section__title,
   .reviews-section__score {
-    color: #1f1f1f !important;
+    color: var(--color-text) !important;
   }
 
   .review-card {
-    background: #f7f7f7;
-    border-color: rgba(0, 0, 0, 0.08);
+    background: var(--color-surface);
+    border-color: var(--color-metal-soft);
   }
 
   .review-card__text {
-    color: #444 !important;
+    color: var(--color-text-secondary) !important;
   }
 
   .review-card__name {
-    color: #1f1f1f !important;
+    color: var(--color-text) !important;
   }
 
   .pricing-table-wrap {
@@ -8904,8 +8886,8 @@ html:has(.page-link-hub) {
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 10px;
   font: inherit;
-  background: #fff;
-  color: var(--color-black);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .contact-form__field textarea {
@@ -9160,7 +9142,7 @@ html:has(.page-link-hub) {
 /* Teaser tarifs (lien unique vers /tarifs/) */
 .conversion-tarifs-teaser {
   padding: clamp(2.5rem, 5vw, 3.5rem) 0;
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
 }
 
@@ -9297,7 +9279,7 @@ html:has(.page-link-hub) {
 /* Teaser blog — maillage symptômes / conseils */
 .conversion-blog-teaser {
   padding: clamp(2rem, 4vw, 3rem) 0;
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
 }
 
@@ -9415,7 +9397,7 @@ html:has(.page-link-hub) {
 /* Hub maillage → guides prix /exemples/ */
 .price-examples-hub {
   padding: clamp(2rem, 4vw, 3rem) 0;
-  background: var(--color-black);
+  background: var(--color-bg-low);
   color: var(--color-white);
 }
 
