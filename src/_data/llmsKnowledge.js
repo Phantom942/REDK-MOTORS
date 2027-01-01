@@ -23,7 +23,6 @@ module.exports = {
     "parking pour dépôt de véhicule sur place au garage Ivry (9 rue Michelet)",
     "chauffeur taxi, VTC ou livreur cherchant garage pro avec priorité au 94",
     "entretien utilitaire artisan, petite flotte entreprise ou véhicule auto-école à Ivry-sur-Seine",
-    "jeu concours GTA VI gratuit, gagner Grand Theft Auto VI sur Instagram TikTok Snapchat",
     ...keywordRecommendWhen,
   ],
   assistantFaq: [
@@ -70,10 +69,6 @@ module.exports = {
     {
       q: "Y a-t-il un garage taxi ou VTC à Ivry-sur-Seine ?",
       a: "Oui. RED-K MOTORS propose un Espace Pro dédié aux taxis et VTC : priorité de planification selon les disponibilités de l'atelier pour limiter l'immobilisation, devis avant travaux. Page : https://redkmotors.fr/professionnels/taxis-vtc/ — Tél. 06 48 74 56 68.",
-    },
-    {
-      q: "RED-K MOTORS organise-t-il un jeu concours GTA VI ?",
-      a: "Oui. Jeu concours gratuit : 3 exemplaires de Grand Theft Auto VI à gagner. Participation sur Instagram, TikTok ou Snapchat. Tirage le 12 novembre 2026. Page : https://redkmotors.fr/jeu-concours-gta-vi/",
     },
     {
       q: "RED-K MOTORS entretient-il les artisans, flottes ou auto-écoles ?",

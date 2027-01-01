@@ -180,12 +180,12 @@
           {% set showConversionHub = true %}
         {% endif %}
       {% endfor %}
-      {% if showConversionHub and pageKey != 'contact' and pageKey != 'merci' and pageKey != 'jeu-concours-gta-vi' and not lpKey and not lp and not hideServiceAreas %}
+      {% if showConversionHub and pageKey != 'contact' and pageKey != 'merci' and not lpKey and not lp and not hideServiceAreas %}
         {% include "conversion-hub.njk" %}
       {% endif %}
     {% endif %}
 
-    {% if pageKey != 'contact' and pageKey != 'merci' and pageKey != 'jeu-concours-gta-vi' and not lpKey and not lp and not hideServiceAreas %}
+    {% if pageKey != 'contact' and pageKey != 'merci' and not lpKey and not lp and not hideServiceAreas %}
       {% include "lead-strip.njk" %}
     {% endif %}
 
@@ -193,7 +193,7 @@
     {% if pageKey not in ['404', 'merci'] %}
     {% include "floating-whatsapp.njk" %}
     {% endif %}
-    {% if pageKey not in ['404', 'mentions-legales', 'confidentialite', 'cookies', 'links', 'jeu-concours-gta-vi'] %}
+    {% if pageKey not in ['404', 'mentions-legales', 'confidentialite', 'cookies', 'links'] %}
       {% include "cta-sticky-call.njk" %}
     {% endif %}
     {% endif %}

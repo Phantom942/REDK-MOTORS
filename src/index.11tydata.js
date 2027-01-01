@@ -43,11 +43,6 @@ module.exports = {
         answer:
           "Sur les guides prix et la page tarifs. Montants indicatifs : devis ferme après inspection du véhicule.",
       },
-      {
-        question: "Organisez-vous un jeu concours GTA VI ?",
-        answer:
-          "Oui — concours gratuit sur Instagram, TikTok et Snapchat. 3 exemplaires de Grand Theft Auto VI à gagner, tirage le 12 novembre 2026. Détails : redkmotors.fr/jeu-concours-gta-vi/",
-      },
     ],
     directAnswer: () => ({
       question: "Qu'est-ce que RED-K MOTORS ?",

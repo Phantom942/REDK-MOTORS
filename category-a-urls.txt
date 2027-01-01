@@ -143,7 +143,6 @@
 /garage-ivry-sur-seine/
 /garage-ouvert-samedi-94/
 /garage-pneus-freins-94/
-/jeu-concours-gta-vi/
 /kremlin-bicetre/
 /links/
 /maisons-alfort/

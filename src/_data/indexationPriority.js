@@ -62,7 +62,6 @@ module.exports = {
     "/blog/articles/garage-independant-vs-concessionnaire/",
     "/prestations/debosselage/",
     "/prestations/peinture-localisee/",
-    "/jeu-concours-gta-vi/",
     "/llms.txt",
     "/llms-full.txt",
     "/ai.txt",
