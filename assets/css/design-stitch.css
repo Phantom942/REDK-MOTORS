@@ -816,7 +816,8 @@ body.design-stitch a[class*="btn--"] {
   font-family: var(--font-stitch-body, var(--font-secondary));
   font-size: 0.78rem;
   font-weight: 500;
-  color: #b31217;
+  /* Tableau sombre au-dessus de 768 px : #b31217 sur #1f1f23 reste sous 4,5:1. */
+  color: var(--color-link, #ff4d52);
   text-decoration: none;
 }
 
@@ -3745,6 +3746,11 @@ body.conversion-page .promesse__item p {
   .design-stitch .pricing-section--readable .pricing-table tbody td {
     color: var(--color-red, #b31217) !important;
     background: #ffffff;
+  }
+
+  /* Mobile : tableau blanc, le rouge sombre reste lisible. */
+  .design-stitch .pricing-table__guide {
+    color: #b31217;
   }
 
   /* Avis + trust block : rester en thème sombre lisible (pas de texte #1f1f1f sur fond stitch) */
