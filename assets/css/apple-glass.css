@@ -43,7 +43,6 @@ body.design-stitch #main h2 {
 /* Shared glass material */
 body.design-stitch .main-header__inner,
 body.design-stitch .main-nav__bar-panel-inner,
-body.design-stitch .main-nav #primary-menu,
 body.design-stitch .cta-sticky,
 body.design-stitch .cookie-banner,
 body.design-stitch .cookie-customize-panel__inner,
@@ -66,7 +65,6 @@ body.design-stitch .back-to-top {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body.design-stitch .main-header__inner,
   body.design-stitch .main-nav__bar-panel-inner,
-  body.design-stitch .main-nav #primary-menu,
   body.design-stitch .cta-sticky,
   body.design-stitch .cookie-banner,
   body.design-stitch .hero .btn,
@@ -246,12 +244,25 @@ body.design-stitch .main-nav__bar-sub a {
   font-family: "Manrope", system-ui, sans-serif;
 }
 
-body.design-stitch .main-nav #primary-menu {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
-    rgba(12, 12, 16, 0.94);
-  border-left: 1px solid var(--ag-rim);
+body.design-stitch .main-nav__backdrop {
+  background: rgba(10, 12, 16, 0.86);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Tiroir ouvert : fond opaque. Le verre du header laisse passer la page. */
+body.design-stitch .main-nav #primary-menu,
+body.design-stitch .main-nav #primary-menu.is-open {
+  background: var(--color-surface);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-metal-soft);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
   border-radius: 24px 0 0 24px;
+  box-shadow: -18px 0 40px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 body.design-stitch .main-nav #primary-menu a,
@@ -520,13 +531,20 @@ body.design-stitch .blog-card {
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body.design-stitch .main-header__inner,
   body.design-stitch .main-nav__bar-panel-inner,
-  body.design-stitch .main-nav #primary-menu,
   body.design-stitch .cta-sticky,
   body.design-stitch .cookie-banner,
   body.design-stitch .hero .btn--secondary,
   body.design-stitch .whatsapp-float,
   body.design-stitch .back-to-top {
     background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .main-nav #primary-menu.is-open {
+    background: var(--color-surface);
+    background-color: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1000,7 +1018,6 @@ body.design-stitch .cta-sticky {
 
 body.design-stitch .main-header__inner,
 body.design-stitch .main-nav__bar-panel-inner,
-body.design-stitch .main-nav #primary-menu,
 body.design-stitch .cta-sticky,
 body.design-stitch .cookie-banner,
 body.design-stitch .cookie-customize-panel__inner,
@@ -1020,7 +1037,6 @@ body.design-stitch .back-to-top {
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body.design-stitch .main-header__inner,
   body.design-stitch .main-nav__bar-panel-inner,
-  body.design-stitch .main-nav #primary-menu,
   body.design-stitch .cta-sticky,
   body.design-stitch .cookie-banner,
   body.design-stitch .cookie-customize-panel__inner,
@@ -1033,6 +1049,22 @@ body.design-stitch .back-to-top {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   }
+}
+
+/* Après le verre showroom : le tiroir mobile reste opaque. */
+body.design-stitch .main-nav__backdrop {
+  background: rgba(10, 12, 16, 0.86);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.design-stitch .main-nav #primary-menu,
+body.design-stitch .main-nav #primary-menu.is-open {
+  background: var(--color-surface);
+  background-color: var(--color-surface);
+  border-color: var(--color-metal-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Les boutons du hero restent des contrôles, sans second flou */
@@ -1132,13 +1164,22 @@ body.design-stitch .main-nav__toggle:active {
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body.design-stitch .main-header__inner,
   body.design-stitch .main-nav__bar-panel-inner,
-  body.design-stitch .main-nav #primary-menu,
   body.design-stitch .cta-sticky,
   body.design-stitch .cookie-banner,
   body.design-stitch .cookie-customize-panel__inner,
   body.design-stitch .whatsapp-float,
   body.design-stitch .back-to-top {
     background: var(--color-surface);
+    border-color: var(--color-metal);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .main-nav #primary-menu.is-open {
+    background: var(--color-surface);
+    background-color: var(--color-surface);
     border-color: var(--color-metal);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -1230,5 +1271,151 @@ html:has(.page-link-hub) {
 
   body.design-stitch .pricing-table tbody td {
     color: var(--color-link);
+  }
+}
+
+/* Accueil — hiérarchie showroom, copie hero propriétaire */
+body.design-stitch[data-page="index"] .hero--scroll-cinema {
+  height: 240vh;
+  min-height: 240vh;
+}
+
+body.design-stitch[data-page="index"] .hero--home-cro h1 {
+  max-width: none;
+  font-size: clamp(2.15rem, 6.4vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--color-text);
+  margin-bottom: 0.7rem;
+}
+
+body.design-stitch[data-page="index"] .hero--home-cro h1 .hero__title-main {
+  color: var(--color-text);
+}
+
+body.design-stitch[data-page="index"] .hero--home-cro .hero__lede {
+  max-width: 34rem;
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+body.design-stitch[data-page="index"] .hero--home-cro .google-pill--hero {
+  margin-bottom: 0.85rem;
+}
+
+body.design-stitch[data-page="index"] #main #reponse-directe .direct-answer__inner,
+body.design-stitch[data-page="index"] #main #reponse-directe .direct-answer__inner > div,
+body.design-stitch[data-page="index"] #main .home-intro .service-focus__inner,
+body.design-stitch[data-page="index"] #main .home-intro .service-focus__inner > div {
+  text-align: left;
+  align-items: stretch;
+}
+
+body.design-stitch[data-page="index"] #reponse-directe .section-kicker,
+body.design-stitch[data-page="index"] #reponse-directe h2,
+body.design-stitch[data-page="index"] .home-intro h2 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.design-stitch[data-page="index"] #main #reponse-directe .direct-answer__lead,
+body.design-stitch[data-page="index"] #main .home-intro .service-focus__inner > div > p {
+  max-width: 68ch;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  color: var(--color-text-secondary);
+}
+
+body.design-stitch[data-page="index"] .home-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+body.design-stitch[data-page="index"] .home-intro .service-focus__inner > div > p + p {
+  margin-top: 0.9rem;
+}
+
+body.design-stitch[data-page="index"] .lp-trust-bar {
+  padding-block: 1.15rem 0.35rem;
+}
+
+body.design-stitch[data-page="index"] .conversion-band__title {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href*="wa.me"],
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href*="wa.me"]:hover,
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href*="wa.me"]:focus-visible {
+  background: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+  color: #fff;
+  box-shadow: none;
+}
+
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href="/contact/"],
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href="/contact/"]:hover,
+body.design-stitch[data-page="index"] .conversion-band--primary .conversion-band__secondary .btn--secondary[href="/contact/"]:focus-visible {
+  background: var(--color-surface-high);
+  border: 1px solid var(--color-metal-soft);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+body.design-stitch[data-page="index"] .conversion-section-head__title,
+body.design-stitch[data-page="index"] .reviews-section__title {
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 769px) {
+  body.design-stitch[data-page="index"] #main > section:not(.hero) {
+    padding-block: clamp(2.8rem, 5.5vw, 4.4rem);
+  }
+
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand {
+    width: min(248px, 28vw);
+  }
+}
+
+@media (max-width: 768px) {
+  body.design-stitch[data-page="index"] .hero--scroll-cinema {
+    height: 230vh;
+    min-height: 230vh;
+  }
+
+  body.design-stitch[data-page="index"] .hero--home-cro h1 {
+    font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+    margin-bottom: 0.55rem;
+  }
+
+  body.design-stitch[data-page="index"] .hero--home-cro .hero__lede {
+    max-width: 22.5rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  body.design-stitch[data-page="index"] #main > section:not(.hero) {
+    padding-block: 2.15rem;
+  }
+
+  body.design-stitch[data-page="index"] .lp-trust-bar .trust-bar__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+
+  body.design-stitch[data-page="index"] .lp-trust-bar .trust-bar__item {
+    padding: 0.85rem 0.8rem;
+  }
+
+  body.design-stitch[data-page="index"] #reponse-directe h2 {
+    max-width: none;
+    font-size: clamp(1.55rem, 7vw, 1.9rem);
   }
 }
