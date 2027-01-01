@@ -1419,3 +1419,12 @@ body.design-stitch[data-page="index"] .reviews-section__title {
     font-size: clamp(1.55rem, 7vw, 1.9rem);
   }
 }
+
+/* Après les hauteurs cinéma : le hero réduit reste un écran, sans bande noire. */
+@media (prefers-reduced-motion: reduce) {
+  body.design-stitch[data-page="index"] .hero--scroll-cinema {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
