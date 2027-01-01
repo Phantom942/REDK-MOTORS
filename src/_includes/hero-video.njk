@@ -23,6 +23,10 @@
         <span class="hero__title-main">{{ heroTitle }}</span>
         {% if heroSubtitle %}<span class="hero__title-sub">{{ heroSubtitle }}</span>{% endif %}
       </h1>
+      {% if heroShowRating %}
+      {% set badgeModifier = "google-pill--hero" %}
+      {% include "google-reviews-badge.njk" %}
+      {% endif %}
       {% if heroDesc %}<p class="hero__lede">{{ heroDesc }}</p>{% endif %}
       {% if heroActions %}
       <div class="hero__actions{% if heroActionsCro %} hero__actions--cro{% endif %}">

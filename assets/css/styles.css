@@ -1107,6 +1107,22 @@ body.is-nav-open .main-nav #primary-menu.is-open {
   padding-bottom: clamp(28px, 6vh, 48px);
 }
 
+.hero--home-cro .google-pill--hero {
+  margin: 0 auto 12px;
+}
+
+@media (max-width: 767px) {
+  .hero--home-cro.hero--expanded {
+    min-height: 0;
+    align-items: flex-start;
+  }
+
+  .hero--home-cro .hero__content {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+}
+
 .hero--home-cro .hero h1 {
   font-size: clamp(1.45rem, 5.2vw, 2.6rem);
   line-height: 1.12;
