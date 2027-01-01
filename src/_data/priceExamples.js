@@ -630,4 +630,8 @@ const all = EXAMPLES.filter((ex) => ex.published).map((ex) => ({
   searchQuery: buildQuery(ex),
 }));
 
-module.exports = { all, EXAMPLES, MODELS, SERVICES, SHORT_SERVICE, clampTitle };
+const generic = all.filter((ex) => ex.isGeneric);
+/** Hubs modèle retirés : pages quasi identiques, sans contenu propre. */
+const publishedModelHubs = [];
+
+module.exports = { all, generic, publishedModelHubs, EXAMPLES, MODELS, SERVICES, SHORT_SERVICE, clampTitle };

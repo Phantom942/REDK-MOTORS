@@ -7,7 +7,7 @@ const priceExamplesHub = require("./priceExamplesHub.js");
 
 const guidePaths = priceExamplesHub.allGuides().map((g) => g.url);
 
-const popularModelHubPaths = priceExamplesHub.indexableModelHubs().slice(0, 8).map((h) => h.url);
+const popularModelHubPaths = [];
 
 module.exports = {
   /** URLs pingées à chaque deploy (IndexNow) — ordre ≈ importance business */

@@ -7,7 +7,7 @@ date: 2026-06-11
 lastReviewed: 2027-01-01
 ogTitle: "Garage automobile Ivry-sur-Seine (94) | RED-K MOTORS"
 ogDescription: "Mécanique, diagnostic et entretien multimarque à Ivry. Devis gratuit avant travaux."
-hasHeroVideo: true
+hasHeroVideo: false
 hideServiceAreas: true
 sitemap:
   priority: 1
@@ -32,9 +32,12 @@ breadcrumb:
 {% set heroShowRating = true %}
 {% set heroDesc = "Devis écrit gratuit avant travaux. Freins, pneus, clim, carrosserie — intervention uniquement avec votre accord." %}
 {% set heroActionsCro = true %}
-{% set videoSrc = "hero.mp4" %}
+{% set heroLogo = true %}
+{% set heroCinema = true %}
+{% set heroSmoke = true %}
 {% include "hero-video.njk" %}
 
+<div class="home-slide">
 {% include "blog-direct-answer.njk" %}
 
 {% include "lp-trust-bar.njk" %}
@@ -88,3 +91,4 @@ breadcrumb:
     </div>
   </div>
 </section>
+</div>

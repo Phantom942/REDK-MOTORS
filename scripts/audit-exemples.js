@@ -41,27 +41,23 @@ function countUrlsFromSitemapFiles(baseDir, relPaths) {
 }
 
 console.log("=== Audit exemples ===\n");
-check(all.length === 480, `480 pages prix (${all.length})`);
-check(generic.length === 8, `8 guides génériques (${generic.length})`);
-check(thin.length === 472, `472 fiches modèle (${thin.length})`);
-check(indexableHubs.length === 23, `23 hubs modèles prioritaires (${indexableHubs.length})`);
-check(modelHubs.length === 59, `59 hubs modèles total (${modelHubs.length})`);
+check(all.length === 480, `480 fiches prix en données (${all.length})`);
+check(generic.length === 8, `8 guides génériques publiés (${generic.length})`);
+check(thin.length === 472, `472 fiches modèle retirées de la publication (${thin.length})`);
+check(priceExamples.publishedModelHubs.length === 0, `0 hub modèle publié (${priceExamples.publishedModelHubs.length})`);
+check(indexableHubs.length === 23, `23 hubs modèles encore listés en données (${indexableHubs.length})`);
+check(modelHubs.length === 59, `59 modèles en données (${modelHubs.length})`);
 
 const siteDir = path.join(root, "_site");
 const indexPath = path.join(siteDir, "sitemap-exemples.xml");
 if (fs.existsSync(indexPath)) {
   const indexXml = fs.readFileSync(indexPath, "utf8");
-  check(indexXml.includes("<sitemapindex"), "sitemap-exemples.xml = index (core + fiches)");
+  check(indexXml.includes("<sitemapindex"), "sitemap-exemples.xml = index");
+  check(!indexXml.includes("sitemap-exemples-fiches.xml"), "sitemap-exemples.xml ne liste plus les fiches modèle");
+  check(!fs.existsSync(path.join(siteDir, "sitemap-exemples-fiches.xml")), "sitemap-exemples-fiches.xml absent");
   const coreCount = countUrlsFromSitemapFiles(siteDir, ["sitemap-exemples-core.xml"]);
-  const fichesCount = countUrlsFromSitemapFiles(siteDir, ["sitemap-exemples-fiches.xml"]);
-  const expectedCore = 1 + 8 + modelHubs.length;
-  const expectedFiches = thin.length;
-  const expectedTotal = expectedCore + expectedFiches;
+  const expectedCore = 1 + generic.length;
   if (coreCount != null) check(coreCount === expectedCore, `sitemap-exemples-core = ${expectedCore} URLs (${coreCount})`);
-  if (fichesCount != null) check(fichesCount === expectedFiches, `sitemap-exemples-fiches = ${expectedFiches} URLs (${fichesCount})`);
-  if (coreCount != null && fichesCount != null) {
-    check(coreCount + fichesCount === expectedTotal, `total sitemap exemples = ${expectedTotal} URLs`);
-  }
 } else {
   console.log("⚠ _site/sitemap-exemples.xml absent — lancer npm run build");
 }

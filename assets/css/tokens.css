@@ -1,0 +1,132 @@
+/* RED-K MOTORS — tokens partagés.
+   Thème sombre uniquement. Direction retenue : showroom métallisé.
+   Chargé avant les autres feuilles. Les anciennes variables
+   (--stitch-*, --color-*, --conv-*) pointent ici. */
+
+:root {
+  /* Fonds et surfaces — showroom métallisé */
+  --color-bg: #12151c;
+  --color-bg-low: #171b24;
+  --color-surface: #1c212b;
+  --color-surface-high: #262c38;
+  --color-surface-overlay: rgba(10, 12, 16, 0.72);
+  --color-metal: #c5c9d1;
+  --color-metal-soft: rgba(197, 201, 209, 0.34);
+
+  /* Texte */
+  --color-text: #f4f1f2;
+  --color-text-secondary: #d4c8c4;
+  --color-text-muted: #b7aea9;
+  --color-text-inverse: #131317;
+
+  /* Rouge Red-K — accent #c3262d, relevé sur le logo et validé */
+  --color-accent: #c3262d;
+  --color-accent-hover: #a31f25;
+  --color-accent-active: #8b1917;
+  --color-accent-soft: #f0b4b6;
+  --color-on-accent: #ffffff;
+  --color-link: #ff6b70;
+  --color-link-hover: #ff8a8e;
+
+  /* Utilitaires */
+  --color-whatsapp: #075e54;
+  --color-whatsapp-bright: #25d366;
+  --color-focus: #f4f1f2;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Typographie — auto-hébergée, aucun CDN */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 3rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-body: 1.6;
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-body: -0.011em;
+  --letter-spacing-label: 0.04em;
+
+  /* Espacements, base 4/8 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Rayons — une famille */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Ombres sombres */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.46);
+  --shadow-focus: 0 0 0 3px rgba(244, 241, 242, 0.55);
+
+  /* Verre — couche de navigation et éléments flottants seulement */
+  --glass-blur: 18px;
+  --glass-saturate: 170%;
+  --glass-fill: rgba(24, 28, 36, 0.58);
+  --glass-fill-strong: rgba(18, 21, 28, 0.9);
+  --glass-rim: rgba(197, 201, 209, 0.38);
+  --glass-highlight: rgba(232, 236, 242, 0.48);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 300ms;
+
+  /* Alias historiques : un seul système */
+  --stitch-bg: var(--color-bg);
+  --stitch-bg-low: var(--color-bg-low);
+  --stitch-surface: var(--color-surface);
+  --stitch-surface-high: var(--color-surface-high);
+  --stitch-on-surface: var(--color-text);
+  --stitch-on-variant: var(--color-text-secondary);
+  --stitch-primary: var(--color-accent-soft);
+  --stitch-primary-container: var(--color-accent);
+  --stitch-primary-container-2: var(--color-accent-hover);
+  --stitch-outline: var(--color-border);
+  --stitch-ring: rgba(255, 255, 255, 0.1);
+  --stitch-ring-strong: var(--color-border-strong);
+  --font-stitch-head: var(--font-display);
+  --font-stitch-body: var(--font-body);
+
+  --color-red: var(--color-accent);
+  --color-red-dark: var(--color-accent-hover);
+  --color-red-light: var(--color-link);
+  --color-accent-legacy: var(--color-accent);
+  --color-black: var(--color-text-inverse);
+  --color-white: #ffffff;
+
+  --conv-bg: var(--color-bg);
+  --conv-bg-alt: var(--color-bg-low);
+  --conv-card: var(--color-surface);
+  --conv-card-hover: var(--color-surface-high);
+  --conv-text: var(--color-text);
+  --conv-text-muted: var(--color-text-secondary);
+  --conv-border: var(--color-border-strong);
+  --conv-band-bg: var(--color-bg-low);
+  --conv-band-footer: #0c0e13;
+  --conv-band-card: var(--color-surface);
+  --conv-band-footer-card: rgba(24, 24, 28, 0.92);
+}

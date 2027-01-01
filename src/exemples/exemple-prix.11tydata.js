@@ -203,27 +203,12 @@ module.exports = {
       if (!ex) return [];
       const { all } = require("../_data/priceExamples.js");
       if (ex.isGeneric) {
-        const sameService = all.filter(
-          (item) => !item.isGeneric && item.serviceKey === ex.serviceKey
-        );
-        const byModelSlug = Object.fromEntries(
-          sameService.map((item) => [item.modelSlug, item])
-        );
-        const ordered = [];
-        for (const slug of POPULAR_MODEL_SLUGS) {
-          if (byModelSlug[slug]) ordered.push(byModelSlug[slug]);
-        }
-        for (const item of sameService) {
-          if (!POPULAR_MODEL_SLUG_SET.has(item.modelSlug)) ordered.push(item);
-        }
-        return ordered.slice(0, 8).map((item, i) => ({
+        return all
+          .filter((item) => item.isGeneric && item.slug !== ex.slug)
+          .slice(0, 6)
+          .map((item) => ({
             ...item,
-            anchor:
-              i % 3 === 0
-                ? `Prix ${item.shortService || item.serviceLabel} ${item.brand} ${item.model}`
-                : i % 3 === 1
-                  ? `Combien coûte sur ${item.brand} ${item.model} ?`
-                  : `Exemple ${item.brand} ${item.model}`,
+            anchor: item.searchQuery || item.serviceLabel || item.title,
           }));
       }
       return all

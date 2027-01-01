@@ -61,41 +61,6 @@ breadcrumb:
 {% set hubTrack = "exemples_hub_catalog" %}
 {% include "price-examples-hub.njk" %}
 
-{% set popularModels = priceExamplesHub.popularModelExamples("vidange") | evenItems %}
-{% set popularModelHubs = priceExamplesHub.popularModelHubs() %}
-{% if popularModels and popularModels.length %}
-<section class="exemples-models-hub" aria-labelledby="exemples-models-title">
-  <div class="container">
-    <header class="conversion-section-head conversion-section-head--light">
-      <p class="section-kicker">Par modèle</p>
-      <h2 class="conversion-section-head__title" id="exemples-models-title">Exemples vidange par véhicule</h2>
-      <p class="exemples-models-hub__lead">Les modèles les plus fréquents à l'atelier — chaque lien ouvre un guide prix détaillé.</p>
-    </header>
-    <ul class="exemple-prix-related__grid exemples-models-hub__grid">
-      {% for item in popularModels %}
-      <li>
-        <a
-          class="exemple-prix-related__link"
-          href="{{ item.url }}"
-          data-track="click_price_example"
-          data-track-pos="exemples_hub_models"
-          data-track-label="{{ item.brand }}-{{ item.model }}"
-        >
-          <span class="exemple-prix-related__model">Prix vidange {{ item.brand }} {{ item.model }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-    <p class="exemples-models-hub__footer">
-      Chaque modèle dispose d'une <strong>fiche hub</strong> regroupant toutes les prestations :
-      {% for hub in popularModelHubs %}
-      <a href="{{ hub.url }}">{{ hub.brand }} {{ hub.model }}</a>{% if not loop.last %} · {% endif %}
-      {% endfor %}
-    </p>
-  </div>
-</section>
-{% endif %}
-
 {% include "conversion-contact.njk" %}
 
 {% set lpId = pageKey %}
