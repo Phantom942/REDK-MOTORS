@@ -10194,6 +10194,14 @@ a.conversion-services__link:focus-visible::after {
   text-align: center;
 }
 
+.conversion-map__lazy {
+  margin-top: 1.25rem;
+}
+
+.conversion-map__lazy .btn {
+  min-height: 48px;
+}
+
 .conversion-map__frame {
   display: block;
   width: 100%;

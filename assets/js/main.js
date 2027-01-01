@@ -487,6 +487,21 @@ document.addEventListener('DOMContentLoaded', function() {
       window.history.replaceState(null, '', pageUrl.pathname + (cleanedSearch ? '?' + cleanedSearch : '') + pageUrl.hash);
     }
   } catch (e) {}
+
+  var mapBox = document.querySelector('[data-map-src]');
+  var mapBtn = document.querySelector('[data-map-load]');
+  if (mapBox && mapBtn) {
+    mapBtn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.className = 'conversion-map__frame';
+      frame.title = mapBox.getAttribute('data-map-title') || 'Plan';
+      frame.src = mapBox.getAttribute('data-map-src');
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.setAttribute('allowfullscreen', '');
+      mapBtn.replaceWith(frame);
+    });
+  }
 });
 
 
