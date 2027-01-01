@@ -1,11 +1,11 @@
 # =============================================================================
 # RED-K MOTORS — robots.txt
 # https://redkmotors.fr | Garage automobile · Ivry-sur-Seine (94) · France
-# Updated: 2026-10-23 — GEO: llms.txt, llms-full.txt, ai.txt · sitemap index + 3 sous-sitemaps
+# Updated: 2027-01-01 — one group per crawler. Search and AI answers allowed.
+# Training crawlers are not re-allowed here: Cloudflare managed rules block them.
 #
 # IMPORTANT — Keep this file in ENGLISH only.
 # Crawlers understand: User-agent, Allow, Disallow, Sitemap (not translated labels).
-# If your browser shows "Agent utilisateur / Permettre", disable page translation.
 #
 # LLM / AI context (GEO):
 #   https://redkmotors.fr/llms.txt
@@ -46,10 +46,11 @@ Allow: /
 User-agent: Yandex
 Allow: /
 
-User-agent: Baiduspider
-Allow: /
+# Baiduspider: Cloudflare managed robots currently Disallow this crawler.
+# Origin does not Allow it, so the two files no longer contradict each other.
+# [À CONFIRMER] whether Baidu search should be opened in Cloudflare.
 
-# --- Social & preview crawlers (snippets, partages) ---------------------------
+# --- Social & preview crawlers ------------------------------------------------
 User-agent: Twitterbot
 Allow: /
 
@@ -68,23 +69,23 @@ Allow: /
 User-agent: Discordbot
 Allow: /
 
-# --- AI training, retrieval & assistants (GEO — acces complet) ----------------
-User-agent: GPTBot
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# --- AI search and answer crawlers (allowed) ----------------------------------
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: GoogleOther
-Allow: /
-
-User-agent: GoogleAgent-Mariner
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot
@@ -93,103 +94,25 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-User-agent: Anthropic-AI
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: claude-web
-Allow: /
-
-User-agent: Cohere-AI
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Meta-ExternalFetcher
-Allow: /
-
-User-agent: FacebookBot
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Diffbot
-Allow: /
-
-User-agent: ImagesiftBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: CCbot
-Allow: /
-
-User-agent: AI2Bot
-Allow: /
-
-User-agent: Omgilibot
-Allow: /
-
-User-agent: PetalBot
-Allow: /
-
-User-agent: Timpibot
-Allow: /
-
-User-agent: Webzio-Extended
-Allow: /
-
 User-agent: DuckAssistBot
 Allow: /
 
 User-agent: MistralAI-User
 Allow: /
 
-User-agent: PhindBot
+User-agent: Meta-ExternalFetcher
 Allow: /
 
-User-agent: cohere-training-data-crawler
-Allow: /
+# Training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider,
+# anthropic-ai, Applebot-Extended, and the other Cloudflare managed blocks)
+# are intentionally absent. Cloudflare already Disallows them. Do not add
+# Allow groups for those tokens.
 
-# --- Discovery (sitemap index + sub-sitemaps) -----------------------------------
+# --- Discovery ----------------------------------------------------------------
 Sitemap: https://redkmotors.fr/sitemap.xml
 Sitemap: https://redkmotors.fr/sitemap-pages.xml
 Sitemap: https://redkmotors.fr/sitemap-blog.xml
 Sitemap: https://redkmotors.fr/sitemap-exemples.xml
-
-# Sub-sitemaps breakdown:
-#   sitemap-pages.xml    — services, landings money, villes, prestations (~88 URLs)
-#   sitemap-blog.xml     — blog index + 89 articles + 13 tags indexables (~103 URLs)
-#   sitemap-exemples.xml — index → core (hub + 8 guides + 59 hubs) + fiches (472 modèles)
 
 # LLMs-Txt: https://redkmotors.fr/llms.txt
 # LLMs-Full-Txt: https://redkmotors.fr/llms-full.txt
