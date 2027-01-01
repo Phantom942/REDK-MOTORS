@@ -54,11 +54,15 @@
 
     <link rel="preload" href="{{ '/assets/fonts/manrope-latin-400-normal.woff2' | cacheBust }}" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin-700-normal.woff2' | cacheBust }}" as="font" type="font/woff2" crossorigin />
+    {% if pageKey == 'index' %}
+    <link rel="preload" href="{{ '/assets/img/logo-hero-mark.webp' | cacheBust }}" as="image" type="image/webp" fetchpriority="high" />
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | cacheBust }}" />
     <link rel="stylesheet" href="{{ '/assets/css/fonts-local.css' | cacheBust }}" />
     <link rel="preload" href="{{ '/assets/css/styles.css' | cacheBust }}" as="style" fetchpriority="high" />
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | cacheBust }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/design-stitch.css' | cacheBust }}" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="{{ '/assets/css/design-stitch.css' | cacheBust }}" /></noscript>
+    <link rel="stylesheet" href="{{ '/assets/css/design-stitch.css' | cacheBust }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/apple-glass.css' | cacheBust }}" />
 
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="theme-color" content="{% if pageKey == 'links' %}#050508{% else %}#131317{% endif %}" />
@@ -180,12 +184,12 @@
           {% set showConversionHub = true %}
         {% endif %}
       {% endfor %}
-      {% if showConversionHub and pageKey != 'contact' and pageKey != 'merci' and pageKey != 'jeu-concours-gta-vi' and not lpKey and not lp and not hideServiceAreas %}
+      {% if showConversionHub and pageKey != 'contact' and pageKey != 'merci' and not lpKey and not lp and not hideServiceAreas %}
         {% include "conversion-hub.njk" %}
       {% endif %}
     {% endif %}
 
-    {% if pageKey != 'contact' and pageKey != 'merci' and pageKey != 'jeu-concours-gta-vi' and not lpKey and not lp and not hideServiceAreas %}
+    {% if pageKey != 'contact' and pageKey != 'merci' and not lpKey and not lp and not hideServiceAreas %}
       {% include "lead-strip.njk" %}
     {% endif %}
 
@@ -193,12 +197,16 @@
     {% if pageKey not in ['404', 'merci'] %}
     {% include "floating-whatsapp.njk" %}
     {% endif %}
-    {% if pageKey not in ['404', 'mentions-legales', 'confidentialite', 'cookies', 'links', 'jeu-concours-gta-vi'] %}
+    {% if pageKey not in ['404', 'mentions-legales', 'confidentialite', 'cookies', 'links'] %}
       {% include "cta-sticky-call.njk" %}
     {% endif %}
     {% endif %}
 
     <script src="{{ '/assets/js/main.js' | cacheBust }}" defer></script>
+    {% if pageKey == 'index' %}
+    <script src="{{ '/assets/js/hero-scroll.js' | cacheBust }}" defer></script>
+    <script src="{{ '/assets/js/hero-smoke.js' | cacheBust }}" defer></script>
+    {% endif %}
     {% if scripts and scripts.mobileOptimizer == false %}{% else %}
     <script src="{{ '/assets/js/mobile-optimizer.js' | cacheBust }}" defer></script>
     {% endif %}

@@ -11,7 +11,7 @@ module.exports = {
   paris13: "garage paris 13, mécanicien 13e, atelier auto sud paris, ivry-sur-seine proche",
   alfortville: "garage alfortville, mécanicien alfortville, réparation auto 94140, ivry proche",
   maisonsAlfort: "garage maisons-alfort, mécanicien 94700, entretien auto maisons alfort",
-  kremlinBicetre: "garage kremlin-bicêtre, mécanicien 94270, atelier ivry proche",
+  kremlinBicetre: "garage kremlin-bicêtre, mécanicien 94270, atelier ivry-sur-seine",
   charenton: "garage charenton-le-pont, mécanicien charenton, réparation auto 94220",
   abs94Seo:
     "voyant ABS ivry, diagnostic ABS 94, freinage ABS, garage voyant ABS ivry-sur-seine",

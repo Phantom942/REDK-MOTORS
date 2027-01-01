@@ -52,7 +52,7 @@ function main() {
   check(!!blogXml, "sitemap-blog.xml présent");
   check(!!exemplesXml, "sitemap-exemples.xml présent");
   check(!!exemplesCoreXml, "sitemap-exemples-core.xml présent");
-  check(!!exemplesFichesXml, "sitemap-exemples-fiches.xml présent");
+  check(!exemplesFichesXml, "sitemap-exemples-fiches.xml retiré");
 
   if (robots) {
     check(/Sitemap: https:\/\/redkmotors\.fr\/sitemap\.xml/.test(robots), "robots.txt → sitemap index");
@@ -85,13 +85,12 @@ function main() {
     check(!pageLocs.some((u) => u.includes("/exemples/")), "sitemap-pages sans URLs exemples");
   }
 
-  if (exemplesXml && exemplesCoreXml && exemplesFichesXml) {
-    check(exemplesXml.includes("<sitemapindex"), "sitemap-exemples = index core+fiches");
+  if (exemplesXml && exemplesCoreXml) {
+    check(exemplesXml.includes("<sitemapindex"), "sitemap-exemples = index");
+    check(!exemplesXml.includes("sitemap-exemples-fiches.xml"), "sitemap-exemples sans fiches modèle");
     const coreLocs = parseLocs(exemplesCoreXml);
-    const fichesLocs = parseLocs(exemplesFichesXml);
-    check(coreLocs.length >= 60, `sitemap-exemples-core ≥ 60 URLs (${coreLocs.length})`);
-    check(fichesLocs.length >= 470, `sitemap-exemples-fiches ≥ 470 URLs (${fichesLocs.length})`);
-    check(coreLocs.length + fichesLocs.length >= 500, `exemples total ≥ 500 URLs (${coreLocs.length + fichesLocs.length})`);
+    check(coreLocs.length === 9, `sitemap-exemples-core = 9 URLs (${coreLocs.length})`);
+    check(!coreLocs.some((u) => u.includes("/exemples/modeles/")), "sitemap-exemples-core sans hub modèle");
   }
 
   if (failed > 0) {

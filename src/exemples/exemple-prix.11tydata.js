@@ -61,8 +61,8 @@ function buildFaqSchema(data) {
               text: "Non — les batteries AGM/EFB sont spécifiques. On vérifie le type avant devis ; l'exemple de base concerne souvent une batterie classique.",
             }
           : {
-              name: "Le diagnostic est-il offert ?",
-              text: "Oui. À chaque intervention à l'atelier, contrôle du véhicule et explication avant validation du devis — sans frais supplémentaires liés au diagnostic d'atelier.",
+              name: "Combien coûte le diagnostic ?",
+              text: "Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même.",
             };
 
   const devisFaq = {
@@ -177,7 +177,7 @@ module.exports = {
             : `Combien coûte un ${ex.serviceLabel} sur ${ex.brand} ${ex.model} ?`;
       const facts = [
         { label: "Exemple à Ivry", value: ex.redkPrice },
-        { label: "Diagnostic", value: "Offert à chaque intervention" },
+        { label: "Diagnostic", value: "50–100 €, offert si réparation le jour même" },
       ];
       if (ex.isGeneric) {
         facts.push({ label: "Véhicules", value: "Citadine à SUV" });
@@ -203,27 +203,12 @@ module.exports = {
       if (!ex) return [];
       const { all } = require("../_data/priceExamples.js");
       if (ex.isGeneric) {
-        const sameService = all.filter(
-          (item) => !item.isGeneric && item.serviceKey === ex.serviceKey
-        );
-        const byModelSlug = Object.fromEntries(
-          sameService.map((item) => [item.modelSlug, item])
-        );
-        const ordered = [];
-        for (const slug of POPULAR_MODEL_SLUGS) {
-          if (byModelSlug[slug]) ordered.push(byModelSlug[slug]);
-        }
-        for (const item of sameService) {
-          if (!POPULAR_MODEL_SLUG_SET.has(item.modelSlug)) ordered.push(item);
-        }
-        return ordered.slice(0, 8).map((item, i) => ({
+        return all
+          .filter((item) => item.isGeneric && item.slug !== ex.slug)
+          .slice(0, 6)
+          .map((item) => ({
             ...item,
-            anchor:
-              i % 3 === 0
-                ? `Prix ${item.shortService || item.serviceLabel} ${item.brand} ${item.model}`
-                : i % 3 === 1
-                  ? `Combien coûte sur ${item.brand} ${item.model} ?`
-                  : `Exemple ${item.brand} ${item.model}`,
+            anchor: item.searchQuery || item.serviceLabel || item.title,
           }));
       }
       return all

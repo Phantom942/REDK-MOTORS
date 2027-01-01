@@ -6,7 +6,7 @@
   {% set heroLead = exemple.problemLead | default(description) %}
   {% set compareIntro = "Exemple de prix indicatif à Ivry — citadine, compacte ou SUV (" ~ exemple.yearRange ~ "). Le montant exact dépend du véhicule après inspection." %}
   {% set specificsTitle = "Points de vigilance avant intervention" %}
-  {% set relatedTitle = "Exemples par modèle" %}
+  {% set relatedTitle = "Autres guides prix" %}
 {% else %}
   {% set modelLabel = exemple.brand ~ " " ~ exemple.model %}
   {% set breadcrumbLabel = modelLabel %}
@@ -42,7 +42,7 @@
       <div class="exemple-prix-hero__chips" aria-label="Informations véhicule">
         <span class="exemple-prix-chip">{{ exemple.yearRange }}</span>
         <span class="exemple-prix-chip">Ivry-sur-Seine (94)</span>
-        <span class="exemple-prix-chip">Diagnostic offert</span>
+        <span class="exemple-prix-chip">Diagnostic 50–100 €</span>
       </div>
       <p class="exemple-prix-hero__lead">{{ heroLead }}</p>
       {% if exemple.isGeneric %}
@@ -131,7 +131,7 @@
         <h2 id="exemple-process-title">Comment ça se passe à l'atelier</h2>
         <ol class="exemple-process__list">
           <li><strong>Contact</strong> — appel ou WhatsApp, photos utiles pour un premier avis.</li>
-          <li><strong>Inspection</strong> — diagnostic offert, explication claire avant devis.</li>
+          <li><strong>Inspection</strong> — diagnostic 50–100 €, offert si les réparations sont faites le jour même.</li>
           <li><strong>Devis ferme</strong> — vous validez seulement si le montant vous convient.</li>
           <li><strong>Intervention</strong> — lun–sam 9h–19h, 9 rue Michelet, Ivry-sur-Seine.</li>
         </ol>
@@ -168,7 +168,7 @@
             <h2 id="exemple-atelier-title">{{ (exemple.shortService or exemple.serviceLabel) | capitalize }} à Ivry-sur-Seine</h2>
             <p>
               RED-K MOTORS, 9 rue Michelet, 94200 Ivry-sur-Seine — accessible depuis Vitry, Villejuif, Paris 13 et le Val-de-Marne.
-              Lun–sam 9h–19h. <strong>Diagnostic offert à chaque intervention.</strong>
+              Lun–sam 9h–19h. <strong>Diagnostic 50–100 €, offert si réparation le jour même.</strong>
             </p>
           </div>
           <p class="exemple-atelier__actions">

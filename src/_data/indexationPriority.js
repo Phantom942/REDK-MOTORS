@@ -7,7 +7,7 @@ const priceExamplesHub = require("./priceExamplesHub.js");
 
 const guidePaths = priceExamplesHub.allGuides().map((g) => g.url);
 
-const popularModelHubPaths = priceExamplesHub.indexableModelHubs().slice(0, 8).map((h) => h.url);
+const popularModelHubPaths = [];
 
 module.exports = {
   /** URLs pingées à chaque deploy (IndexNow) — ordre ≈ importance business */
@@ -62,7 +62,6 @@ module.exports = {
     "/blog/articles/garage-independant-vs-concessionnaire/",
     "/prestations/debosselage/",
     "/prestations/peinture-localisee/",
-    "/jeu-concours-gta-vi/",
     "/llms.txt",
     "/llms-full.txt",
     "/ai.txt",

@@ -1107,6 +1107,22 @@ body.is-nav-open .main-nav #primary-menu.is-open {
   padding-bottom: clamp(28px, 6vh, 48px);
 }
 
+.hero--home-cro .google-pill--hero {
+  margin: 0 auto 12px;
+}
+
+@media (max-width: 767px) {
+  .hero--home-cro.hero--expanded {
+    min-height: 0;
+    align-items: flex-start;
+  }
+
+  .hero--home-cro .hero__content {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+}
+
 .hero--home-cro .hero h1 {
   font-size: clamp(1.45rem, 5.2vw, 2.6rem);
   line-height: 1.12;
@@ -1711,7 +1727,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
   right: 30px;
   width: 60px;
   height: 60px;
-  background: #25D366;
+  background: #075E54;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1724,7 +1740,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
 }
 
 .whatsapp-float:hover {
-  background: #20BA5A;
+  background: #064E46;
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
@@ -3706,7 +3722,7 @@ body.conversion-page .presta-listing__intro-links a {
 }
 
 .whatsapp-link {
-  background: #25D366;
+  background: #075E54;
   color: white;
   padding: 8px 15px;
   border-radius: 20px;
@@ -3717,7 +3733,7 @@ body.conversion-page .presta-listing__intro-links a {
 }
 
 .whatsapp-link:hover {
-  background: #20BA5A;
+  background: #064E46;
 }
 
 .socials {
@@ -4344,8 +4360,30 @@ img[loading="lazy"].loaded {
 
 .cookie-banner__actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.cookie-banner__customize {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.cookie-banner__btn--reject {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
 }
 
 .cookie-banner__btn {
@@ -4387,33 +4425,44 @@ img[loading="lazy"].loaded {
 @media (max-width: 768px) {
   .cookie-banner__inner {
     flex-direction: column;
-    padding: 20px 16px;
-    gap: 16px;
-    text-align: center;
+    padding: 10px 12px 8px;
+    gap: 8px;
+    text-align: left;
   }
 
   .cookie-banner__title {
-    font-size: 16px;
+    font-size: 14px;
+    margin-bottom: 2px;
   }
 
   .cookie-banner__text {
     font-size: 12px;
+    line-height: 1.35;
+    margin-bottom: 0;
   }
 
   .cookie-banner__actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
     gap: 8px;
   }
 
   .cookie-banner__btn {
     width: 100%;
-    padding: 12px 20px;
+    padding: 10px 12px;
     font-size: 14px;
     min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .cookie-banner__customize {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 36px;
+    padding: 4px 0;
   }
 }
 
@@ -4563,9 +4612,10 @@ img[loading="lazy"].loaded {
 /* ========== COOKIE NOTIFICATION ========== */
 .cookie-notification {
   position: fixed;
-  bottom: 30px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  transform: translateX(-50%) translateY(-12px);
   background: var(--color-black);
   color: var(--color-white);
   padding: 14px 28px;
@@ -4586,9 +4636,10 @@ img[loading="lazy"].loaded {
 
 @media (max-width: 768px) {
   .cookie-notification {
+    top: calc(72px + env(safe-area-inset-top, 0px));
     left: 16px;
     right: 16px;
-    transform: translateX(0) translateY(20px);
+    transform: translateX(0) translateY(-12px);
     text-align: center;
     white-space: normal;
     font-size: 13px;
@@ -5509,7 +5560,7 @@ img[loading="lazy"].loaded {
   margin-top: 0.35rem;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--color-red, #d41e24);
+  color: #b31217;
   text-decoration: none;
 }
 
@@ -7333,20 +7384,20 @@ a.review-card__name:hover {
     align-items: center;
     justify-content: center;
     padding: 14px 12px;
-    background: #25d366;
+    background: #075E54;
     color: #fff;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 700;
     text-decoration: none;
     text-align: center;
-    border: 2px solid #25d366;
+    border: 2px solid #075E54;
     transition: background 0.2s, color 0.2s;
   }
 
   .cta-sticky__btn--whatsapp:hover {
-    background: #1fb855;
-    border-color: #1fb855;
+    background: #064e46;
+    border-color: #064e46;
     color: #fff;
   }
 
@@ -7859,8 +7910,8 @@ html:has(.page-link-hub) {
 
   .link-hub__btn--featured:hover,
   .link-hub__btn--featured:focus-visible {
-    background: #1ebe57;
-    color: #042;
+    background: #064E46;
+    color: #fff;
   }
 }
 
@@ -7869,8 +7920,8 @@ html:has(.page-link-hub) {
 }
 
 .link-hub__btn--featured {
-  background: #25d366;
-  color: #063;
+  background: #075E54;
+  color: #fff;
 }
 
 .link-hub__btn .link-hub__icon {
@@ -10141,6 +10192,14 @@ a.conversion-services__link:focus-visible::after {
   max-width: 44rem;
   margin: 0 auto;
   text-align: center;
+}
+
+.conversion-map__lazy {
+  margin-top: 1.25rem;
+}
+
+.conversion-map__lazy .btn {
+  min-height: 48px;
 }
 
 .conversion-map__frame {

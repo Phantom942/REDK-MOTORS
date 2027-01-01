@@ -312,79 +312,90 @@ const pages = {
     ],
   },
   "maisons-alfort": {
-    seoTitle: "Garage proche Maisons-Alfort",
+    seoTitle: "Garage pour Maisons-Alfort — atelier à Ivry",
     seoParagraphs: [
-      "Conducteurs de Maisons-Alfort : entretien et réparation à Ivry, commune voisine.",
-      "Devis écrit — intervention uniquement après votre accord.",
+      "Vous habitez ou roulez à Maisons-Alfort et vous cherchez un garage ? L'atelier RED-K MOTORS n'est pas à Maisons-Alfort : il est au 9 rue Michelet, 94200 Ivry-sur-Seine. Maisons-Alfort fait partie de la zone desservie, avec Alfortville, Charenton et Ivry.",
+      "On y fait le diagnostic, la vidange, la révision, les freins, les pneus et la géométrie, la climatisation, la distribution, l'embrayage, la carrosserie et le pare-brise. Essence et diesel, toutes marques.",
+      "Les fourchettes sont sur redkmotors.fr/tarifs/. Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même. Le devis écrit vient après inspection. Rien n'est lancé sans votre accord.",
+      "Pas de formulaire en ligne : appelez le 06 48 74 56 68 ou écrivez sur WhatsApp. Ouvert du lundi au samedi, 9h–19h, fermé le dimanche. Parking pour déposer le véhicule sur place.",
     ],
+    seoFooter:
+      "Adresse, plan et horaires : redkmotors.fr/contact/. Fourchettes : redkmotors.fr/tarifs/.",
     heroDesc:
-      "Maisons-Alfort et Ivry sont voisins : entretien, freins et diagnostic sans aller loin.",
-    introHeading: "Depuis Maisons-Alfort",
+      "Atelier RED-K MOTORS au 9 rue Michelet, 94200 Ivry-sur-Seine. Zone desservie : Maisons-Alfort, Alfortville, Charenton, Ivry. Devis écrit avant travaux.",
+    introHeading: "Entretien et réparation pour Maisons-Alfort",
     introText:
-      "Beaucoup de familles et de pendulaires du secteur passent par notre atelier pour l'entretien annuel ou un freinage avant les vacances. Même interlocuteur du devis à la restitution.",
+      "Pour une révision carnet, une vidange, des freins ou des pneus, l'atelier est au 9 rue Michelet à Ivry-sur-Seine. Vous décrivez le besoin par téléphone ou WhatsApp. On vous donne un créneau, on inspecte le véhicule, puis on chiffre. Le plan est sur la page contact.",
     highlights: [
-      "Commune limitrophe — trajet court",
-      "Révision carnet et vidange",
-      "Contrôle freins avant long trajet",
-      "Lun–sam 9h–19h",
+      "Atelier à Ivry-sur-Seine, pas à Maisons-Alfort",
+      "Révision, vidange, freins et pneus",
+      "Devis écrit avant travaux",
+      "Lun–sam 9h–19h — fermé dimanche",
     ],
     faqs: [
       {
-        question: "Le garage est-il accessible en transport ?",
+        question: "Le garage est-il à Maisons-Alfort ?",
         answer:
-          "Oui — métro ligne 8 (Maisons-Alfort / Créteil) puis correspondance vers Ivry. En voiture, quelques minutes.",
+          "Non. RED-K MOTORS est au 9 rue Michelet, 94200 Ivry-sur-Seine. Maisons-Alfort fait partie de la zone desservie. Le plan est sur redkmotors.fr/contact/.",
       },
       {
-        question: "Préparez-vous les véhicules avant les départs en vacances ?",
+        question: "Quelles prestations demander depuis Maisons-Alfort ?",
         answer:
-          "Freins, pneus, niveaux, clim : on fait un check ciblé sur RDV. Devis si une pièce est à prévoir.",
+          "Diagnostic, vidange, révision, freins, pneus et géométrie, climatisation, distribution, embrayage, carrosserie et pare-brise.",
       },
       {
-        question: "Travaillez-vous sur les monospaces familiales ?",
-        answer: "Oui — Scenic, 5008, Touran, etc. Devis selon motorisation et carnet.",
+        question: "Où voir les prix ?",
+        answer:
+          "Les fourchettes sont sur redkmotors.fr/tarifs/. Un diagnostic coûte 50 à 100 €, offert si les réparations sont faites le jour même. Le montant définitif figure sur le devis.",
       },
       {
-        question: "Comment obtenir un devis ?",
-        answer: "Téléphone ou WhatsApp en décrivant le symptôme — on vous oriente vers le bon créneau.",
+        question: "Comment prendre rendez-vous ?",
+        answer:
+          "Par téléphone au 06 48 74 56 68 ou par WhatsApp. Pas de formulaire en ligne. Lun–sam 9h–19h.",
       },
     ],
   },
   "kremlin-bicetre": {
-    seoTitle: "Garage proche Kremlin-Bicêtre",
+    seoTitle: "Garage pour Le Kremlin-Bicêtre — atelier à Ivry",
     seoParagraphs: [
-      "Atelier multimarque accessible depuis Kremlin-Bicêtre : diagnostic, freins, vidange et pneus.",
-      "Essence et diesel — flottes VTC et particuliers.",
+      "Vous êtes au Kremlin-Bicêtre et un voyant s'allume, ou la voiture perd de la puissance ? RED-K MOTORS n'a pas d'atelier au Kremlin-Bicêtre. Le garage est au 9 rue Michelet, 94200 Ivry-sur-Seine. Le Kremlin-Bicêtre est dans la zone desservie, avec Villejuif, Vitry et Paris 13e.",
+      "On commence par un diagnostic valise : lecture des codes, explication, puis devis. Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même.",
+      "L'atelier fait aussi la mécanique courante, la vidange, les freins, les pneus, la climatisation, la distribution, l'embrayage, la carrosserie et le pare-brise. Les taxis et VTC ont une page dédiée : redkmotors.fr/professionnels/taxis-vtc/.",
+      "Fourchettes : redkmotors.fr/tarifs/. Contact uniquement par appel ou WhatsApp au 06 48 74 56 68. Lun–sam 9h–19h, fermé le dimanche. Parking pour déposer le véhicule sur place.",
     ],
+    seoFooter:
+      "Diagnostic : redkmotors.fr/diagnostic/. Adresse et plan : redkmotors.fr/contact/.",
     heroDesc:
-      "Depuis Kremlin-Bicêtre, l'atelier Ivry est proche (métro ligne 7 / bus). Entretien et réparation multimarque.",
-    introHeading: "Depuis Kremlin-Bicêtre",
+      "Atelier RED-K MOTORS au 9 rue Michelet, 94200 Ivry-sur-Seine. Zone desservie : Le Kremlin-Bicêtre, Villejuif, Vitry, Paris 13e. Diagnostic expliqué avant réparation.",
+    introHeading: "Diagnostic et mécanique pour Le Kremlin-Bicêtre",
     introText:
-      "Entre hôpital, université et zones d'activité, le secteur roule beaucoup. On voit souvent des véhicules de fonction et des VTC pour l'entretien rapide entre deux services.",
+      "Si un voyant moteur s'allume ou si un bruit apparaît, appelez avant de venir. On lit les codes à l'atelier, on vous explique la cause probable, et on chiffre la réparation. L'adresse est 9 rue Michelet, Ivry-sur-Seine. Le plan est sur la page contact.",
     highlights: [
-      "Proche métro ligne 7",
-      "VTC et particuliers",
-      "Diagnostic valise multimarques",
-      "Lun–sam 9h–19h",
+      "Atelier à Ivry-sur-Seine, pas au Kremlin-Bicêtre",
+      "Diagnostic valise, devis avant réparation",
+      "Taxis et VTC : page Espace Pro",
+      "Lun–sam 9h–19h — fermé dimanche",
     ],
     faqs: [
       {
-        question: "Acceptez-vous les véhicules VTC du secteur ?",
+        question: "Le garage est-il au Kremlin-Bicêtre ?",
         answer:
-          "Oui — entretien courant, freins, pneus. Créneaux adaptés si vous roulez beaucoup.",
+          "Non. RED-K MOTORS est au 9 rue Michelet, 94200 Ivry-sur-Seine. Le Kremlin-Bicêtre fait partie de la zone desservie. Plan : redkmotors.fr/contact/.",
       },
       {
-        question: "Mon voyant s'allume en route : puis-je passer sans RDV ?",
+        question: "Combien coûte un diagnostic ?",
         answer:
-          "Appelez d'abord — on vous dit si on peut vous prendre dans la journée ou le lendemain.",
+          "Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même. Voir redkmotors.fr/diagnostic/ et redkmotors.fr/tarifs/.",
       },
       {
-        question: "Faites-vous les pneus et la géométrie ?",
+        question: "Acceptez-vous les véhicules taxi ou VTC ?",
         answer:
-          "Montage, équilibrage, parallélisme si le volant tire ou si les pneus s'usent de travers.",
+          "Oui. L'Espace Pro taxis et VTC est présenté sur redkmotors.fr/professionnels/taxis-vtc/. Devis avant travaux, téléphone 06 48 74 56 68.",
       },
       {
-        question: "Où est l'atelier exactement ?",
-        answer: "9 rue Michelet, 94200 Ivry-sur-Seine — plan sur redkmotors.fr/contact/.",
+        question: "Comment vous joindre ?",
+        answer:
+          "06 48 74 56 68 ou WhatsApp. Pas de formulaire en ligne. Lun–sam 9h–19h, fermé le dimanche.",
       },
     ],
   },
@@ -409,5 +420,8 @@ for (const page of Object.values(pages)) {
   if (page.seoParagraphs?.[0]) page.seoParagraphs[0] = cite(page.seoParagraphs[0]);
   if (page.faqs?.[0]?.answer) page.faqs[0].answer = cite(page.faqs[0].answer);
 }
+
+pages.maisonsAlfort = pages["maisons-alfort"];
+pages.kremlinBicetre = pages["kremlin-bicetre"];
 
 module.exports = pages;

@@ -37,7 +37,7 @@ function buildModelLead(model, serviceKey, service) {
   );
 }
 
-const DIAGNOSTIC_OFFERT = "diagnostic offert à chaque intervention";
+const DIAGNOSTIC_OFFERT = "diagnostic 50–100 €, offert si les réparations sont faites le jour même";
 
 /** Copy SEO + psycho émotionnel — pages génériques uniquement */
 /** Libellés courts pour titles SEO (≤65 car. avec marque/modèle). */
@@ -64,7 +64,7 @@ const GENERIC_SEO = {
   "pare-brise": {
     title: "Prix pare-brise · franchise offerte + 150 € | Ivry",
     metaDescription:
-      "Prix pare-brise voiture : impact ou remplacement ? Franchise offerte + jusqu'à 150 € à Ivry. Diagnostic offert · devis · ☎ 06 48 74 56 68.",
+      "Prix pare-brise voiture : impact ou remplacement ? Franchise offerte + jusqu'à 150 € à Ivry. Diagnostic 50–100 € · devis · ☎ 06 48 74 56 68.",
     searchQuery: "Prix pare-brise voiture",
     heroTitle: "Prix pare-brise voiture : combien ça coûte vraiment ?",
     problemTitle: "Impact, éclat ou fissure : la mauvaise surprise arrive souvent au devis",
@@ -78,12 +78,12 @@ const GENERIC_SEO = {
     ],
     solutionTitle: "Chez RED-K MOTORS : on clarifie avant de facturer",
     solutionLead:
-      "Photo WhatsApp pour un premier avis, inspection sur place et devis ferme. Sur remplacement : franchise bris de glace offerte + jusqu'à 150 € par l'atelier, avec accompagnement dossier assurance. Diagnostic offert à chaque passage.",
+      "Photo WhatsApp pour un premier avis, inspection sur place et devis ferme. Sur remplacement : franchise bris de glace offerte + jusqu'à 150 € par l'atelier, avec accompagnement dossier assurance. Diagnostic 50–100 €, offert si réparation le jour même.",
   },
   distribution: {
     title: "Prix courroie distribution · 450–990 € | Ivry",
     metaDescription:
-      "Prix courroie de distribution : 450–990 € indicatif à Ivry. Casse moteur si on attend. Diagnostic offert · devis · ☎ 06 48 74 56 68.",
+      "Prix courroie de distribution : 450–990 € indicatif à Ivry. Casse moteur si on attend. Diagnostic 50–100 € · devis · ☎ 06 48 74 56 68.",
     searchQuery: "Prix courroie de distribution",
     heroTitle: "Prix courroie de distribution : le coût de l'attente est bien plus élevé",
     problemTitle: "Courroie en retard : une réparation qui peut tout faire basculer",
@@ -95,9 +95,9 @@ const GENERIC_SEO = {
       "Peur de payer trop chez le concessionnaire",
       "Incertitude sur l'intervalle réel (km, années, type de courroie)",
     ],
-    solutionTitle: "Anticipez : diagnostic offert, devis détaillé, zéro surprise",
+    solutionTitle: "Anticipez : diagnostic 50–100 €, devis détaillé",
     solutionLead:
-      "On vérifie l'état réel, on explique ce qui doit partir (courroie, galets, pompe à eau) et on chiffre avant validation. Diagnostic offert à chaque intervention — vous décidez en connaissance de cause.",
+      "On vérifie l'état réel, on explique ce qui doit partir (courroie, galets, pompe à eau) et on chiffre avant validation. Diagnostic 50–100 €, offert si réparation le jour même — vous décidez en connaissance de cause.",
   },
   freinage: {
     title: "Prix plaquettes de frein · 100–190 € | Ivry",
@@ -114,14 +114,14 @@ const GENERIC_SEO = {
       "Doute : avant, arrière, ou les deux ?",
       "Stress avant un long trajet ou le contrôle technique",
     ],
-    solutionTitle: "Contrôle rapide, diagnostic offert, devis clair",
+    solutionTitle: "Contrôle rapide, diagnostic 50–100 €, devis clair",
     solutionLead:
-      "On mesure l'usure, on vous montre ce qui est urgent et ce qui peut attendre. Diagnostic offert à chaque intervention — vous repartez avec un devis ferme, sans travaux cachés.",
+      "On mesure l'usure, on vous montre ce qui est urgent et ce qui peut attendre. Diagnostic 50–100 €, offert si réparation le jour même — vous repartez avec un devis ferme, sans travaux cachés.",
   },
   vidange: {
     title: "Prix vidange moteur · 70–150 € | Ivry",
     metaDescription:
-      "Prix vidange moteur : 70–150 € indicatif à Ivry. Huile homologuée + filtre. Diagnostic offert · ☎ 06 48 74 56 68.",
+      "Prix vidange moteur : 70–150 € indicatif à Ivry. Huile homologuée + filtre. Diagnostic 50–100 € · ☎ 06 48 74 56 68.",
     searchQuery: "Prix vidange moteur",
     heroTitle: "Prix vidange moteur : l'entretien qu'on oublie… jusqu'à la panne",
     problemTitle: "Vidange repoussée : votre moteur encaisse en silence",
@@ -133,9 +133,9 @@ const GENERIC_SEO = {
       "Doute sur l'intervalle (10 000 km ? 15 000 ? 1 an ?)",
       "Manque de temps pour trouver un garage de confiance",
     ],
-    solutionTitle: "Vidange le jour même possible — diagnostic offert inclus",
+    solutionTitle: "Vidange le jour même possible — diagnostic 50–100 €",
     solutionLead:
-      "Huile et filtre adaptés au carnet constructeur, contrôle des niveaux inclus. Diagnostic offert à chaque intervention : on repère les petits problèmes avant qu'ils deviennent gros.",
+      "Huile et filtre adaptés au carnet constructeur, contrôle des niveaux inclus. Diagnostic 50–100 €, offert si réparation le jour même : on repère les petits problèmes avant qu'ils deviennent gros.",
   },
   pneus: {
     title: "Prix montage pneus · 60–150 € | Ivry",
@@ -152,9 +152,9 @@ const GENERIC_SEO = {
       "Hésitation entre racheter 2 ou 4 pneus",
       "Peur du mauvais montage ou de pneus inadaptés",
     ],
-    solutionTitle: "Montage propre, équilibrage précis, diagnostic offert",
+    solutionTitle: "Montage propre, équilibrage précis, diagnostic 50–100 €",
     solutionLead:
-      "On vérifie l'usure et la dimension, on monte et équilibre correctement. Diagnostic offert à chaque intervention — parallélisme recommandé si besoin, expliqué avant devis.",
+      "On vérifie l'usure et la dimension, on monte et équilibre correctement. Diagnostic 50–100 €, offert si réparation le jour même — parallélisme recommandé si besoin, expliqué avant devis.",
   },
   clim: {
     title: "Prix recharge clim voiture · R134a / R1234yf | Ivry",
@@ -173,12 +173,12 @@ const GENERIC_SEO = {
     ],
     solutionTitle: "Deux tarifs clairs — R134a ou R1234yf — après contrôle",
     solutionLead:
-      "On lit l'étiquette sous le capot, on contrôle l'étanchéité, puis on recharge le bon gaz. R134a (souvent avant 2017) : 49–89 €. R1234yf (souvent depuis 2017) : 99–169 €. Fuite ou compresseur : chiffré avant travaux. Diagnostic offert à chaque intervention.",
+      "On lit l'étiquette sous le capot, on contrôle l'étanchéité, puis on recharge le bon gaz. R134a (souvent avant 2017) : 49–89 €. R1234yf (souvent depuis 2017) : 99–169 €. Fuite ou compresseur : chiffré avant travaux. Diagnostic 50–100 €, offert si réparation le jour même.",
   },
   embrayage: {
     title: "Prix embrayage voiture · 800–1600 € | Ivry",
     metaDescription:
-      "Prix embrayage : 800–1 600 € indicatif à Ivry. Patinage, odeur, pédale haute ? Diagnostic offert · devis · ☎ 06 48 74 56 68.",
+      "Prix embrayage : 800–1 600 € indicatif à Ivry. Patinage, odeur, pédale haute ? Diagnostic 50–100 € · devis · ☎ 06 48 74 56 68.",
     searchQuery: "Prix embrayage voiture",
     heroTitle: "Prix embrayage : patinage aujourd'hui, immobilisation demain",
     problemTitle: "Embrayage qui patine : la panne arrive toujours au pire moment",
@@ -190,9 +190,9 @@ const GENERIC_SEO = {
       "Stress pour les pros (taxi, VTC) : chaque heure d'arrêt coûte",
       "Incertitude : réparer maintenant ou attendre ?",
     ],
-    solutionTitle: "Diagnostic offert, devis détaillé avant le démontage",
+    solutionTitle: "Diagnostic 50–100 €, devis détaillé avant le démontage",
     solutionLead:
-      "On confirme l'usure, on chiffre kit + main-d'œuvre (volant bi-masse si nécessaire) et on valide avec vous avant d'ouvrir la boîte. Diagnostic offert à chaque intervention.",
+      "On confirme l'usure, on chiffre kit + main-d'œuvre (volant bi-masse si nécessaire) et on valide avec vous avant d'ouvrir la boîte. Diagnostic 50–100 €, offert si réparation le jour même.",
   },
   batterie: {
     title: "Prix batterie voiture · 120–250 € | Ivry",
@@ -209,9 +209,9 @@ const GENERIC_SEO = {
       "Start & Stop : quelle batterie AGM ou EFB choisir ?",
       "Peur de payer une batterie inutile si c'est l'alternateur",
     ],
-    solutionTitle: "Test sur place, diagnostic offert, pose adaptée",
+    solutionTitle: "Test sur place, diagnostic 50–100 €, pose adaptée",
     solutionLead:
-      "On teste charge et démarrage avant de remplacer quoi que ce soit. Batterie adaptée au véhicule (AGM/EFB si Start & Stop). Diagnostic offert à chaque intervention.",
+      "On teste charge et démarrage avant de remplacer quoi que ce soit. Batterie adaptée au véhicule (AGM/EFB si Start & Stop). Diagnostic 50–100 €, offert si réparation le jour même.",
   },
 };
 
@@ -576,12 +576,12 @@ function buildDescription(ex) {
   }
   if (ex.isGeneric) {
     return ensurePhoneCta(
-      `Combien coûte un ${ex.serviceLabel} ? Exemple ${ex.redkPrice} à Ivry — diagnostic offert, devis avant travaux.`,
+      `Combien coûte un ${ex.serviceLabel} ? Exemple ${ex.redkPrice} à Ivry — diagnostic 50–100 €, devis avant travaux.`,
       phone
     );
   }
   return ensurePhoneCta(
-    `Prix ${short} ${ex.brand} ${ex.model} (${ex.yearRange}) : exemple ${ex.redkPrice} à Ivry. ${ex.modelLead || "Diagnostic offert · devis gratuit."}`,
+    `Prix ${short} ${ex.brand} ${ex.model} (${ex.yearRange}) : exemple ${ex.redkPrice} à Ivry. ${ex.modelLead || "Diagnostic 50–100 € · devis gratuit."}`,
     phone
   );
 }
@@ -630,4 +630,8 @@ const all = EXAMPLES.filter((ex) => ex.published).map((ex) => ({
   searchQuery: buildQuery(ex),
 }));
 
-module.exports = { all, EXAMPLES, MODELS, SERVICES, SHORT_SERVICE, clampTitle };
+const generic = all.filter((ex) => ex.isGeneric);
+/** Hubs modèle retirés : pages quasi identiques, sans contenu propre. */
+const publishedModelHubs = [];
+
+module.exports = { all, generic, publishedModelHubs, EXAMPLES, MODELS, SERVICES, SHORT_SERVICE, clampTitle };

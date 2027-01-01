@@ -1,0 +1,1164 @@
+/* RED-K MOTORS — chrome Liquid Glass (navigation et contrôles uniquement).
+   Le contenu (textes, cartes, FAQ, avis) reste opaque. */
+
+body.design-stitch {
+  --ag-blur: 22px;
+  --ag-saturate: 180%;
+  --ag-fill: rgba(28, 28, 32, 0.46);
+  --ag-fill-strong: rgba(22, 22, 26, 0.82);
+  --ag-rim: rgba(255, 255, 255, 0.22);
+  --ag-rim-soft: rgba(255, 255, 255, 0.08);
+  --ag-highlight: rgba(255, 255, 255, 0.42);
+  --ag-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+  --ag-radius: 22px;
+  --ag-header-offset: 88px;
+  --ag-red: #c3262d;
+  --ag-red-deep: #a31f25;
+}
+
+html {
+  background-color: #12151c;
+}
+
+body.design-stitch {
+  background-color: #12151c;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.011em;
+}
+
+body.design-stitch #main h1,
+body.design-stitch #main h2,
+body.design-stitch #main h3 {
+  font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  font-weight: 700;
+}
+
+body.design-stitch #main h2 {
+  color: #f5f5f7;
+  font-weight: 650;
+}
+
+/* Shared glass material */
+body.design-stitch .main-header__inner,
+body.design-stitch .main-nav__bar-panel-inner,
+body.design-stitch .main-nav #primary-menu,
+body.design-stitch .cta-sticky,
+body.design-stitch .cookie-banner,
+body.design-stitch .cookie-customize-panel__inner,
+body.design-stitch .cookie-notification,
+body.design-stitch .hero .btn,
+body.design-stitch .whatsapp-float,
+body.design-stitch .back-to-top {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.02)),
+    var(--ag-fill);
+  border: 1px solid var(--ag-rim);
+  box-shadow:
+    inset 0 1px 0 var(--ag-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    var(--ag-shadow);
+  -webkit-backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+  backdrop-filter: blur(var(--ag-blur)) saturate(var(--ag-saturate));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.design-stitch .main-header__inner,
+  body.design-stitch .main-nav__bar-panel-inner,
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .cta-sticky,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .hero .btn,
+  body.design-stitch .whatsapp-float {
+    background: var(--ag-fill-strong);
+  }
+}
+
+/* Header floats over the page so glass can sample the hero */
+body.design-stitch .cookie-notification {
+  top: calc(var(--ag-header-offset) + 12px + env(safe-area-inset-top, 0px));
+}
+
+body.design-stitch .main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 10px 12px 0;
+  pointer-events: none;
+}
+
+body.design-stitch .main-header__inner {
+  pointer-events: auto;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 8px 10px 8px 16px;
+  border-radius: 999px;
+  gap: 12px;
+}
+
+body.design-stitch.is-nav-open .main-header {
+  position: relative;
+  top: var(--nav-scroll-lock, 0px);
+  z-index: 10053;
+  pointer-events: auto;
+  padding-top: 10px;
+}
+
+body.design-stitch.is-nav-open .cta-sticky {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.design-stitch .logo__img {
+  height: 40px;
+}
+
+body.design-stitch:has(.hero) #main {
+  padding-top: 0;
+}
+
+body.design-stitch:not(:has(.hero)) #main {
+  padding-top: var(--ag-header-offset);
+}
+
+body.design-stitch .hero__content {
+  padding-top: calc(var(--ag-header-offset) + 28px);
+}
+
+body.design-stitch .hero__overlay {
+  background:
+    linear-gradient(to bottom, rgba(8, 8, 10, 0.28) 0%, rgba(8, 8, 10, 0.08) 28%, rgba(8, 8, 10, 0.42) 72%, #0c0c0e 100%);
+}
+
+body.design-stitch .hero--home-cro .hero h1 {
+  font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  line-height: 1.02;
+  max-width: 14ch;
+}
+
+body.design-stitch .hero--home-cro .hero h1 .hero__title-sub,
+body.design-stitch .hero h1 .hero__title-sub {
+  color: rgba(245, 245, 247, 0.78);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+body.design-stitch .hero .hero__lede {
+  color: rgba(245, 245, 247, 0.82);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+/* Nav controls sit on the shared header glass — no second blur */
+body.design-stitch .main-nav .main-nav__bar-link.btn,
+body.design-stitch .main-nav .main-nav__phone.btn,
+body.design-stitch .main-nav .main-nav__toggle.btn,
+body.design-stitch .main-nav a.main-nav__google-rating {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  border-radius: 999px;
+  box-shadow: none;
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+body.design-stitch .main-nav .main-nav__bar-link.btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(245, 245, 247, 0.88);
+}
+
+body.design-stitch .main-nav .main-nav__bar-link.btn:hover,
+body.design-stitch .main-nav .main-nav__bar-link.btn:focus-visible,
+body.design-stitch .main-nav .main-nav__bar-link.btn[aria-current="page"],
+body.design-stitch .main-nav__bar-item--has-sub.is-open > .main-nav__bar-trigger.btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  box-shadow: none;
+}
+
+body.design-stitch .main-nav .main-nav__phone.btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 46%), var(--ag-red);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+body.design-stitch .main-nav .main-nav__phone.btn:hover,
+body.design-stitch .main-nav .main-nav__phone.btn:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 46%), var(--ag-red-deep);
+  color: #fff;
+}
+
+body.design-stitch .main-nav .main-nav__toggle.btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+body.design-stitch .main-nav a.main-nav__google-rating {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.design-stitch .main-nav__bar-panel {
+  top: calc(100% + 14px);
+}
+
+body.design-stitch .main-nav__bar-panel-inner {
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)),
+    rgba(22, 22, 26, 0.62);
+}
+
+body.design-stitch .main-nav__bar-panel::before {
+  background: transparent;
+  border-color: transparent;
+}
+
+body.design-stitch .main-nav__bar-panel-label {
+  font-family: "Manrope", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 600;
+}
+
+body.design-stitch .main-nav__bar-sub a {
+  border-radius: 12px;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+body.design-stitch .main-nav #primary-menu {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+    rgba(12, 12, 16, 0.94);
+  border-left: 1px solid var(--ag-rim);
+  border-radius: 24px 0 0 24px;
+}
+
+body.design-stitch .main-nav #primary-menu a,
+body.design-stitch .main-nav #primary-menu .main-nav__trigger {
+  color: #f5f5f7;
+}
+
+body.design-stitch .main-nav #primary-menu a,
+body.design-stitch .main-nav #primary-menu .main-nav__trigger,
+body.design-stitch .main-nav__trigger {
+  font-family: "Manrope", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  font-weight: 600;
+}
+
+body.design-stitch .main-nav__mobile-call {
+  border-radius: 14px;
+  font-family: "Manrope", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Hero actions: one glass group visually, prominent call stays tinted */
+body.design-stitch .btn {
+  border-radius: 999px;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+
+body.design-stitch .btn:active {
+  transform: scale(0.97);
+  transition: transform 100ms ease-out;
+}
+
+body.design-stitch .btn--primary,
+body.design-stitch .hero .btn--primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 48%), var(--ag-red);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 28px rgba(143, 20, 25, 0.32);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.design-stitch .btn--primary:hover,
+body.design-stitch .btn--primary:focus-visible,
+body.design-stitch .hero .btn--primary:hover,
+body.design-stitch .hero .btn--primary:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 48%), var(--ag-red-deep);
+  color: #fff;
+  transform: none;
+}
+
+body.design-stitch .hero .btn--secondary {
+  color: #f5f5f7;
+  border-color: var(--ag-rim);
+}
+
+body.design-stitch .hero .btn--secondary:hover,
+body.design-stitch .hero .btn--secondary:focus-visible {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06)),
+    rgba(36, 36, 42, 0.55);
+  color: #fff;
+  transform: none;
+}
+
+body.design-stitch .btn:focus-visible,
+body.design-stitch .main-nav a:focus-visible,
+body.design-stitch .main-nav button:focus-visible,
+body.design-stitch .cta-sticky__btn:focus-visible,
+body.design-stitch .whatsapp-float:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+}
+
+/* Floating controls */
+body.design-stitch .whatsapp-float {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 50%),
+    rgba(18, 140, 126, 0.72);
+}
+
+body.design-stitch .whatsapp-float:hover {
+  transform: translateY(-2px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 50%),
+    rgba(18, 140, 126, 0.86);
+}
+
+body.design-stitch .back-to-top {
+  border-radius: 50%;
+  color: #f5f5f7;
+}
+
+@media (max-width: 768px) {
+  body.design-stitch {
+    --ag-blur: 16px;
+    --ag-header-offset: 76px;
+  }
+
+  body.design-stitch .main-header {
+    padding: 8px 8px 0;
+  }
+
+  body.design-stitch .main-header__inner {
+    padding: 6px 8px 6px 12px;
+    border-radius: 22px;
+  }
+
+  body.design-stitch .main-header .logo {
+    flex: 0 1 auto;
+    overflow: visible;
+    max-width: calc(100% - 4.5rem);
+  }
+
+  body.design-stitch .logo__img {
+    height: 34px;
+    width: auto;
+    max-width: min(58vw, 200px);
+  }
+
+  body.design-stitch .main-nav a.main-nav__google-rating {
+    display: none;
+  }
+
+  body.design-stitch .hero--home-cro {
+    align-items: flex-start;
+  }
+
+  body.design-stitch .hero__content {
+    padding-top: calc(var(--ag-header-offset) + 20px);
+    padding-bottom: 2rem;
+  }
+
+  body.design-stitch .hero h1 .hero__title-sub {
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  body.design-stitch .cookie-banner__inner {
+    padding: 12px 14px 10px;
+    gap: 8px;
+    text-align: left;
+  }
+
+  body.design-stitch .cookie-banner__title {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  body.design-stitch .cookie-banner__text {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  body.design-stitch .cookie-banner__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body.design-stitch .cookie-banner__btn {
+    width: auto;
+    flex: 1 1 calc(50% - 4px);
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  body.design-stitch .cookie-banner__btn.btn--primary,
+  body.design-stitch .cookie-banner__actions .btn--primary {
+    flex-basis: 100%;
+  }
+
+  body.design-stitch .cta-sticky {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 8px;
+    border-radius: 22px;
+    border-top: 1px solid var(--ag-rim);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03)),
+      rgba(18, 18, 22, 0.55);
+  }
+
+  body.design-stitch .cta-sticky__btn {
+    border-radius: 16px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  body.design-stitch .cta-sticky__btn--call {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 50%), var(--ag-red);
+  }
+
+  body.design-stitch .cta-sticky__btn--whatsapp,
+  body.design-stitch .cta-sticky__btn--whatsapp:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 50%), rgba(18, 140, 126, 0.88);
+    border-color: transparent;
+  }
+
+  body.design-stitch .cookie-banner {
+    left: 10px;
+    right: 10px;
+    bottom: calc(var(--cta-sticky-height) + 18px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px;
+    border: 1px solid var(--ag-rim);
+  }
+
+  body.design-stitch {
+    --cta-sticky-height: 78px;
+  }
+
+  body.design-stitch {
+    padding-bottom: calc(var(--cta-sticky-height) + 22px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 769px) {
+  body.design-stitch .cookie-banner {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    border-radius: 22px;
+    border: 1px solid var(--ag-rim);
+    max-width: 980px;
+    margin-inline: auto;
+  }
+}
+
+body.design-stitch .cookie-banner__btn,
+body.design-stitch .cookie-banner .btn {
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+body.design-stitch .cookie-customize-panel__inner {
+  border-radius: 22px;
+}
+
+/* Content stays solid — only soften geometry */
+body.design-stitch #main > section:not(.hero) {
+  background: transparent;
+}
+
+body.design-stitch .review-card,
+body.design-stitch .faq__item,
+body.design-stitch .tarifs-teaser__card,
+body.design-stitch .blog-card {
+  border-radius: 18px;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body.design-stitch .main-header__inner,
+  body.design-stitch .main-nav__bar-panel-inner,
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .cta-sticky,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .hero .btn--secondary,
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .back-to-top {
+    background: #1c1c20;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Hero accueil — fumée, logo, approche au scroll */
+.hero__brand {
+  display: none;
+}
+
+body.design-stitch[data-page="index"] .hero--scroll-cinema {
+  --hero-progress: 0;
+  --hero-slide: 0;
+  display: block;
+  height: 360vh;
+  min-height: 360vh;
+  overflow: visible;
+  background: #000;
+  border: 0;
+  box-shadow: none;
+  align-items: stretch;
+}
+
+body.design-stitch[data-page="index"] .hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+body.design-stitch[data-page="index"] .home-slide {
+  --hero-slide: 0;
+  --slide-fade: calc((1 - var(--hero-slide)) * 120px);
+  position: relative;
+  z-index: 5;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+  background: rgb(0 0 0 / calc(0.38 + var(--hero-slide) * 0.62));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--slide-fade), #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--slide-fade), #000 100%);
+}
+
+body.design-stitch[data-page="index"] .hero__stage::after {
+  content: none;
+}
+
+body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand {
+  display: block;
+  width: min(320px, 56vw);
+  margin: 0 auto calc(16px + var(--hero-progress) * 42px);
+  transform: translate3d(0, calc(var(--hero-progress) * -6px + var(--hero-slide) * -36px), 0) scale(calc(1 + var(--hero-progress) * 0.42 - var(--hero-slide) * 0.16));
+  transform-origin: center center;
+  opacity: calc(1 - var(--hero-slide) * 0.94);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
+}
+
+body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.design-stitch[data-page="index"] .hero--home-cro .hero__overlay {
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 46%, transparent 36%, rgba(0, 0, 0, 0.28) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 28%, transparent 68%, rgba(0, 0, 0, 0.55));
+  z-index: 2;
+}
+
+body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-top: calc(var(--ag-header-offset) + 12px);
+  padding-bottom: 28px;
+}
+
+body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__content > div > :not(.hero__brand) {
+  opacity: calc(1 - max(0, (var(--hero-progress) - 0.16) / 0.42));
+  transform: translate3d(0, calc(var(--hero-progress) * -18px), 0);
+  will-change: opacity, transform;
+}
+
+.hero__smoke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--hero-slide, 0) * -7%), 0) scale(calc(1 + var(--hero-progress, 0) * 0.18 + var(--hero-slide, 0) * 0.08));
+  transform-origin: 50% 62%;
+  opacity: 1;
+  will-change: transform;
+}
+
+.hero__smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+}
+
+.hero--scroll-cinema.has-smoke-canvas .hero__smoke-canvas {
+  opacity: 1;
+}
+
+.hero--scroll-cinema.has-smoke-canvas .hero__smoke-layer {
+  opacity: 0;
+}
+
+.hero__smoke-layer,
+.hero__smoke-glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero__smoke-layer--far,
+.hero__smoke-layer--mid,
+.hero__smoke-layer--near {
+  background:
+    radial-gradient(ellipse 90% 34% at 50% 100%, rgba(214, 216, 220, 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 28% at 18% 78%, rgba(170, 172, 178, 0.18), transparent 72%),
+    radial-gradient(ellipse 36% 24% at 84% 74%, rgba(186, 188, 194, 0.16), transparent 72%);
+}
+
+.hero__smoke-glow {
+  background: radial-gradient(ellipse 46% 22% at 50% 100%, rgba(196, 30, 36, 0.16), transparent 70%);
+  opacity: calc(0.7 + var(--hero-progress, 0) * 0.25);
+}
+
+body.design-stitch[data-page="index"] .hero__scroll-hint {
+  margin: 18px auto 0;
+  max-width: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.55);
+}
+
+body.design-stitch[data-page="index"] .hero__scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 8px auto 0;
+  background: linear-gradient(to bottom, rgba(245, 245, 247, 0.55), transparent);
+}
+
+@media (max-width: 768px) {
+  body.design-stitch[data-page="index"] .hero--scroll-cinema {
+    height: 330vh;
+    min-height: 330vh;
+  }
+
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand {
+    width: min(196px, 62vw);
+    margin-bottom: calc(10px + var(--hero-progress) * 56px);
+    transform: translate3d(0, calc(var(--hero-progress) * -4px + var(--hero-slide) * -22px), 0) scale(calc(1 + var(--hero-progress) * 0.28 - var(--hero-slide) * 0.1));
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.design-stitch[data-page="index"] .hero--scroll-cinema {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body.design-stitch[data-page="index"] .hero__stage {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body.design-stitch[data-page="index"] .home-slide {
+    margin-top: 0;
+    background: #000;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand,
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__content > div > :not(.hero__brand),
+  .hero__smoke {
+    transform: none;
+    opacity: 1;
+  }
+
+  .hero__smoke-glow,
+  .hero__smoke-canvas {
+    animation: none;
+  }
+
+  .hero__smoke-canvas {
+    display: none;
+  }
+
+  .hero__scroll-hint {
+    display: none;
+  }
+}
+
+/* Design — rythme, cartes, réponse directe */
+body.design-stitch {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(196, 30, 36, 0.08), transparent 55%),
+    #0c0c0e;
+}
+
+body.design-stitch #main > section:not(.hero) {
+  padding-block: clamp(3.2rem, 7vw, 5.4rem);
+}
+
+body.design-stitch .section-kicker {
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: rgba(245, 245, 247, 0.58);
+}
+
+body.design-stitch .direct-answer {
+  border-top: 0;
+}
+
+body.design-stitch[data-page="index"] #reponse-directe,
+body.design-stitch[data-page="index"] #reponse-directe[data-animate] {
+  scroll-margin-top: 96px;
+  padding-top: clamp(3.6rem, 8vw, 6rem);
+  border-top: 0;
+  opacity: 1;
+  transform: none;
+  margin-top: 0;
+  background: transparent;
+}
+
+body.design-stitch[data-page="index"] .direct-answer__facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  body.design-stitch[data-page="index"] .direct-answer__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+body.design-stitch[data-page="index"] #reponse-directe h2 {
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  line-height: 1.05;
+  max-width: 16ch;
+}
+
+body.design-stitch .direct-answer__lead {
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+  line-height: 1.7;
+  color: rgba(245, 245, 247, 0.86);
+  max-width: 68ch;
+}
+
+body.design-stitch .direct-answer__fact,
+body.design-stitch .trust-bar__item,
+body.design-stitch .review-card,
+body.design-stitch .faq__item,
+body.design-stitch .tarifs-teaser__card,
+body.design-stitch .blog-card,
+body.design-stitch .service-card {
+  border-radius: 20px;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #16161a;
+  box-shadow: none;
+}
+
+body.design-stitch .trust-bar {
+  padding-block: 1.4rem 0.4rem;
+  background: transparent;
+}
+
+body.design-stitch .trust-bar__item {
+  padding: 1.05rem 1.15rem;
+}
+
+body.design-stitch .trust-bar__item strong {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+body.design-stitch .trust-bar__item span:last-child {
+  color: rgba(245, 245, 247, 0.62);
+}
+
+body.design-stitch .faq__question {
+  letter-spacing: -0.02em;
+}
+
+body.design-stitch .review-card {
+  padding: 1.2rem 1.25rem;
+}
+
+@media (max-width: 768px) {
+  body.design-stitch #main > section:not(.hero) {
+    padding-block: 2.6rem;
+  }
+
+  body.design-stitch[data-page="index"] #reponse-directe h2 {
+    max-width: none;
+  }
+
+  body.design-stitch[data-page="index"] #reponse-directe {
+    margin-left: 0;
+    margin-right: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.design-stitch .btn,
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .main-nav__bar-panel {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body.design-stitch .main-header__inner,
+  body.design-stitch .cta-sticky,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .hero .btn {
+    background: Canvas;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+    color: ButtonText;
+  }
+}
+
+/* Combinaison SEO/CRO : premier écran, bandeau cookies, contraste WhatsApp */
+body.design-stitch .hero--home-cro .google-pill--hero {
+  margin: 0 auto 12px;
+  background: rgba(18, 18, 22, 0.72);
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.design-stitch .cta-sticky__btn--whatsapp,
+body.design-stitch .cta-sticky__btn--whatsapp:hover,
+body.design-stitch .cta-sticky__btn--whatsapp:focus-visible {
+  background: #075E54;
+  border-color: #075E54;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  body.design-stitch .cookie-banner__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.design-stitch .cookie-banner__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+
+  body.design-stitch .cookie-banner__btn,
+  body.design-stitch .cookie-banner__btn.btn--primary,
+  body.design-stitch .cookie-banner__actions .btn--primary {
+    flex: none;
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  body.design-stitch .cookie-banner__customize {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__brand {
+    width: min(132px, 38vw);
+    margin-bottom: 8px;
+  }
+
+  body.design-stitch[data-page="index"] .hero--scroll-cinema .hero__content {
+    padding-top: calc(var(--ag-header-offset) + 8px);
+    padding-bottom: calc(var(--cta-sticky-height, 78px) + 96px);
+  }
+
+  body.design-stitch .hero--home-cro .hero h1 {
+    font-size: clamp(1.45rem, 5.2vw, 2.15rem);
+    line-height: 1.12;
+    max-width: none;
+    margin-bottom: 10px;
+  }
+
+  body.design-stitch[data-page="index"] .hero__scroll-hint {
+    margin-top: 10px;
+  }
+}
+
+/* Showroom métallisé — direction retenue.
+   Verre : navigation et contrôles flottants seulement.
+   Contenu : surfaces pleines. */
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  background-color: var(--color-bg, #12151c);
+}
+
+body.design-stitch {
+  --stitch-bg: var(--color-bg);
+  --stitch-bg-low: var(--color-bg-low);
+  --stitch-surface: var(--color-surface);
+  --stitch-surface-high: var(--color-surface-high);
+  --stitch-on-surface: var(--color-text);
+  --stitch-on-variant: var(--color-text-secondary);
+  --stitch-primary: var(--color-accent-soft);
+  --stitch-primary-container: var(--color-accent);
+  --stitch-primary-container-2: var(--color-accent-hover);
+  --stitch-outline: var(--color-metal-soft);
+  --stitch-ring: rgba(197, 201, 209, 0.16);
+  --stitch-ring-strong: var(--color-metal-soft);
+  --font-stitch-head: var(--font-display);
+  --font-stitch-body: var(--font-body);
+  --color-link: #ff6b70;
+  --color-link-hover: #ff8a8e;
+  --color-red: var(--color-accent);
+  --color-red-dark: var(--color-accent-hover);
+  --color-red-light: var(--color-link);
+  --conv-bg: var(--color-bg);
+  --conv-bg-alt: var(--color-bg-low);
+  --conv-card: var(--color-surface);
+  --conv-card-hover: var(--color-surface-high);
+  --conv-text: var(--color-text);
+  --conv-text-muted: var(--color-text-secondary);
+  --conv-border: var(--color-metal-soft);
+  --ag-blur: var(--glass-blur);
+  --ag-saturate: var(--glass-saturate);
+  --ag-fill: var(--glass-fill);
+  --ag-fill-strong: var(--glass-fill-strong);
+  --ag-rim: var(--glass-rim);
+  --ag-highlight: var(--glass-highlight);
+  --ag-red: var(--color-accent);
+  --ag-red-deep: var(--color-accent-hover);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(1100px 480px at 82% -8%, rgba(197, 201, 209, 0.12), transparent 58%);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+body.design-stitch .main-header {
+  view-transition-name: site-header;
+}
+
+body.design-stitch .cta-sticky {
+  view-transition-name: site-sticky;
+}
+
+body.design-stitch .main-header__inner,
+body.design-stitch .main-nav__bar-panel-inner,
+body.design-stitch .main-nav #primary-menu,
+body.design-stitch .cta-sticky,
+body.design-stitch .cookie-banner,
+body.design-stitch .cookie-customize-panel__inner,
+body.design-stitch .cookie-notification,
+body.design-stitch .whatsapp-float,
+body.design-stitch .back-to-top {
+  background:
+    linear-gradient(180deg, rgba(232, 236, 242, 0.18), rgba(197, 201, 209, 0.04) 42%, rgba(18, 21, 28, 0.18)),
+    var(--glass-fill-strong);
+  border-color: var(--glass-rim);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(197, 201, 209, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.38);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body.design-stitch .main-header__inner,
+  body.design-stitch .main-nav__bar-panel-inner,
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .cta-sticky,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .cookie-customize-panel__inner,
+  body.design-stitch .cookie-notification,
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .back-to-top {
+    background:
+      linear-gradient(180deg, rgba(232, 236, 242, 0.2), rgba(197, 201, 209, 0.05) 42%, rgba(18, 21, 28, 0.12)),
+      var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+/* Les boutons du hero restent des contrôles, sans second flou */
+body.design-stitch .hero .btn,
+body.design-stitch .hero .btn--secondary,
+body.design-stitch .hero--subpage .btn--secondary {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.design-stitch .hero .btn--secondary,
+body.design-stitch .hero--subpage .btn--secondary {
+  background: rgba(28, 33, 43, 0.92);
+  border-color: var(--color-metal-soft);
+  color: var(--color-text);
+}
+
+body.design-stitch .btn--primary,
+body.design-stitch .hero .btn--primary,
+body.design-stitch .main-nav .main-nav__phone.btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 48%), var(--color-accent);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+body.design-stitch .btn--primary:hover,
+body.design-stitch .btn--primary:focus-visible,
+body.design-stitch .hero .btn--primary:hover,
+body.design-stitch .main-nav .main-nav__phone.btn:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 48%), var(--color-accent-hover);
+  color: #fff;
+}
+
+body.design-stitch :is(
+  #main p,
+  .faq__answer,
+  .article-body,
+  .legal-content,
+  .direct-answer
+) a:is(:link, :visited):not(.btn):not([class*="btn--"]) {
+  color: var(--color-link);
+}
+
+body.design-stitch .hero__overlay {
+  background:
+    linear-gradient(to bottom, rgba(18, 21, 28, 0.28) 0%, rgba(18, 21, 28, 0.08) 28%, rgba(18, 21, 28, 0.5) 72%, var(--color-bg) 100%);
+}
+
+body.design-stitch .review-card,
+body.design-stitch .faq__item,
+body.design-stitch .tarifs-teaser__card,
+body.design-stitch .blog-card,
+body.design-stitch .trust-bar__item,
+body.design-stitch .pricing-section table,
+body.design-stitch .conversion-card {
+  background: var(--color-surface);
+  border-color: var(--color-metal-soft);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.design-stitch :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+body.design-stitch .btn:active,
+body.design-stitch .cta-sticky__btn:active,
+body.design-stitch .main-nav__toggle:active {
+  transform: scale(0.97);
+  transition: transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.design-stitch .btn,
+  body.design-stitch .main-nav__bar-link {
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  }
+}
+
+@media (max-width: 768px) {
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .back-to-top,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .hero .btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .back-to-top,
+  body.design-stitch .cookie-banner {
+    background: var(--glass-fill-strong);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body.design-stitch .main-header__inner,
+  body.design-stitch .main-nav__bar-panel-inner,
+  body.design-stitch .main-nav #primary-menu,
+  body.design-stitch .cta-sticky,
+  body.design-stitch .cookie-banner,
+  body.design-stitch .cookie-customize-panel__inner,
+  body.design-stitch .whatsapp-float,
+  body.design-stitch .back-to-top {
+    background: var(--color-surface);
+    border-color: var(--color-metal);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  body.design-stitch .btn,
+  body.design-stitch .cta-sticky__btn,
+  body.design-stitch .main-nav__toggle {
+    transition: none;
+  }
+
+  body.design-stitch .btn:active,
+  body.design-stitch .cta-sticky__btn:active {
+    transform: none;
+  }
+}

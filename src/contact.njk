@@ -4,7 +4,7 @@ title: "Contact & RDV Ivry | RED-K MOTORS"
 description: "Contact RED-K MOTORS à Ivry : ☎ 06 48 74 56 68 · WhatsApp photos · plan Apple/Google/Waze · prix indicatifs · lun–sam 9h–19h."
 pageKey: contact
 date: 2026-06-11
-lastReviewed: 2026-12-09
+lastReviewed: 2027-01-01
 hasHeroVideo: true
 hideServiceAreas: true
 scripts:
@@ -72,14 +72,19 @@ faqs:
     {% set sectionHeadId = "contact-map-title" %}
     {% set sectionLead = site.addressFull ~ " · Métro ligne 7 Mairie d'Ivry" %}
     {% include "conversion-section-head.njk" %}
-    <iframe
-      class="conversion-map__frame"
-      title="Plan RED-K MOTORS — {{ site.addressFull }}"
-      src="{{ site.mapsEmbedUrl }}"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-    ></iframe>
+    <div class="conversion-map__lazy" data-map-src="{{ site.mapsEmbedUrl }}" data-map-title="Plan RED-K MOTORS — {{ site.addressFull }}">
+      <button type="button" class="btn btn--primary" data-map-load>Afficher la carte</button>
+      <noscript>
+        <iframe
+          class="conversion-map__frame"
+          title="Plan RED-K MOTORS — {{ site.addressFull }}"
+          src="{{ site.mapsEmbedUrl }}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </noscript>
+    </div>
     <p class="conversion-map__routes">
       <a href="{{ site.wazeUrl }}" target="_blank" rel="noopener noreferrer" data-track="click_waze" data-track-pos="contact_map">Itinéraire Waze</a>
       ·

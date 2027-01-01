@@ -428,6 +428,36 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  var plateForm = document.querySelector('[data-plate-whatsapp]');
+  var plateField = document.getElementById('plate-number');
+  var plateLink = document.getElementById('plate-whatsapp');
+  var plateWhatsappBase = 'https://wa.me/33648745668';
+  var plateWhatsappDefault = plateLink ? plateLink.getAttribute('href') : plateWhatsappBase;
+  function plateWhatsappHref(raw) {
+    var plate = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 10);
+    if (!plate) return plateWhatsappDefault;
+    return plateWhatsappBase + '?text=' + encodeURIComponent('Bonjour, ma plaque est ' + plate + '. Je souhaite un devis chez RED-K MOTORS.');
+  }
+  function syncPlateWhatsapp() {
+    if (!plateLink) return;
+    plateLink.setAttribute('href', plateWhatsappHref(plateField ? plateField.value : ''));
+  }
+  if (plateField) {
+    plateField.addEventListener('input', function () {
+      var cleaned = plateField.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 10);
+      if (cleaned !== plateField.value) plateField.value = cleaned;
+      syncPlateWhatsapp();
+    });
+    syncPlateWhatsapp();
+  }
+  if (plateForm) {
+    plateForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      syncPlateWhatsapp();
+      if (plateLink) plateLink.click();
+    });
+  }
+
   var plateInput = document.querySelector('[data-contact-plate]');
   var contactMessage = document.getElementById('contact-message');
   var plaqueParam = null;
@@ -457,6 +487,21 @@ document.addEventListener('DOMContentLoaded', function() {
       window.history.replaceState(null, '', pageUrl.pathname + (cleanedSearch ? '?' + cleanedSearch : '') + pageUrl.hash);
     }
   } catch (e) {}
+
+  var mapBox = document.querySelector('[data-map-src]');
+  var mapBtn = document.querySelector('[data-map-load]');
+  if (mapBox && mapBtn) {
+    mapBtn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.className = 'conversion-map__frame';
+      frame.title = mapBox.getAttribute('data-map-title') || 'Plan';
+      frame.src = mapBox.getAttribute('data-map-src');
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.setAttribute('allowfullscreen', '');
+      mapBtn.replaceWith(frame);
+    });
+  }
 });
 
 

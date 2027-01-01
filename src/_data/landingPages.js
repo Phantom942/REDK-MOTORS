@@ -10,7 +10,7 @@ const ATELIER =
   "Chez RED-K MOTORS, 9 rue Michelet, 94200 Ivry-sur-Seine (06 48 74 56 68, lun–sam 9h–19h).";
 
 const TARIFS_FAQ_BY_KEY = {
-  diagnostic: `Un diagnostic électronique à la valise coûte en général 50 à 100 €. Il est offert si une réparation mécanique est validée ensuite à l'atelier. ${ATELIER}`,
+  diagnostic: `Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même. ${ATELIER}`,
   freinage: `Les fourchettes plaquettes et disques sont sur redkmotors.fr/tarifs/ et redkmotors.fr/exemples/prix-plaquettes-frein/. Devis après mesure d'usure, pas de forfait « kit complet » imposé. ${ATELIER}`,
   revision: `Révision et vidange : fourchettes sur redkmotors.fr/tarifs/, devis selon le carnet constructeur, l'huile et les filtres adaptés. ${ATELIER}`,
   mecanique: `Le montant dépend de la panne (distribution, embrayage, turbo). Fourchettes sur redkmotors.fr/tarifs/, devis écrit après diagnostic. ${ATELIER}`,
@@ -39,13 +39,13 @@ const landingPages = {
     heroCtaLabel: CTA,
     reviewCount: 2,
     highlights: [
-      "Diagnostic valise multimarques",
+      "Diagnostic 50–100 €",
+      "Offert si réparation le jour même",
       "Résultat expliqué clairement",
       "Devis écrit avant réparation",
-      "Réparation possible sur place",
     ],
     prestaHubTitle: "Décrivez vos symptômes pour une estimation rapide",
-    prestaHubSubtitle: "Indiquez votre plaque et vos symptômes — on vous rappelle avec une première estimation.",
+    prestaHubSubtitle: "Indiquez votre plaque et vos symptômes. Envoyez-les sur WhatsApp — pas de formulaire en ligne.",
     processSteps: PROCESS_STEPS,
     services: [
       { title: "Lecture codes défaut OBD", url: "/prestations/diagnostic-voyant-moteur/" },

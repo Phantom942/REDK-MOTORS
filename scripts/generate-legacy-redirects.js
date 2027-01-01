@@ -21,6 +21,7 @@ const adLandingUrls = require("../src/_data/adLandingUrls.js");
 const garageProcheRedirects = require("../src/_data/garageProcheRedirects.js");
 const blogTagRedirects = require("../src/_data/blogTagRedirects.js");
 const blogSlugRenames = require("../src/_data/blogSlugRenames.js");
+const exempleModelRedirects = require("../src/_data/exempleModelRedirects.js");
 const {
   classifyArticles,
   getMigratedBlogRedirectPairs,
@@ -74,6 +75,7 @@ const STATIC_REDIRECTS = [
   }),
   ["/revision/", "/entretien/"],
   ["/revision", "/entretien/"],
+  ["/sitemap-exemples-fiches.xml", "/sitemap-exemples-core.xml"],
 ];
 
 function collectLpRedirects() {
@@ -232,7 +234,7 @@ function collectAll() {
   // Blog migration AVANT directory redirects pour ne pas écraser
   // /blog/<slug> → /blog/<slug>/ (identitaire) au détriment de → /blog/articles/<slug>/
   const slugRenames = collectBlogSlugRenameRedirects();
-  const all = [...STATIC_REDIRECTS, ...lpRedirects, ...blogRedirects, ...slugRenames, ...directoryRedirects];
+  const all = [...STATIC_REDIRECTS, ...lpRedirects, ...blogRedirects, ...slugRenames, ...exempleModelRedirects, ...directoryRedirects];
   const seen = new Set();
   const pairs = [];
 
@@ -279,6 +281,13 @@ function writeRootMap(pairs) {
     if (from.endsWith(".html")) note = "legacy .html → trailing slash";
     else if (from.startsWith("/lp-")) note = "landing Ads legacy";
     else if (from.startsWith("/garage-proche-")) note = "garage-proche → page ville/money";
+    else if (from.startsWith("/exemples/modeles/") && to === "/exemples/") note = "hub modèle retiré → guides prix";
+    else if (
+      from.startsWith("/exemples/prix-") &&
+      to !== `${from.endsWith("/") ? from : `${from}/`}`
+    ) {
+      note = "fiche modèle retirée → guide prestation";
+    }
     else if (from.startsWith("/blog/tag/")) note = "tag blog orphelin → indexable";
     else if (to.startsWith("/blog/articles/") && from.startsWith("/blog/")) {
       note = "article migré /blog/<slug>/ → /blog/articles/<slug>/";

@@ -1,4 +1,15 @@
-<section class="hero {{ heroClass }}" {% if heroAria %}aria-labelledby="{{ heroAria }}"{% endif %}>
+<section class="hero {{ heroClass }}{% if heroCinema %} hero--scroll-cinema{% endif %}" {% if heroAria %}aria-labelledby="{{ heroAria }}"{% endif %}>
+  {% if heroCinema %}<div class="hero__stage">{% endif %}
+  {% if heroSmoke %}
+  <div class="hero__smoke" aria-hidden="true" data-nosnippet>
+    <span class="hero__smoke-layer hero__smoke-layer--far"></span>
+    <span class="hero__smoke-layer hero__smoke-layer--mid"></span>
+    <span class="hero__smoke-layer hero__smoke-layer--near"></span>
+    <span class="hero__smoke-glow"></span>
+    <canvas class="hero__smoke-canvas"></canvas>
+  </div>
+  {% endif %}
+  {% if not heroCinema %}
   <div class="hero__video-bg" aria-hidden="true" data-nosnippet>
     <video
       class="hero__video-player"
@@ -14,21 +25,36 @@
       disableRemotePlayback
     ></video>
   </div>
+  {% endif %}
   <div class="hero__overlay" aria-hidden="true"></div>
   <div class="container hero__content">
     <div>
+      {% if heroLogo %}
+      <picture class="hero__brand">
+        <source srcset="{{ '/assets/img/logo-hero-mark.webp' | cacheBust }}" type="image/webp" />
+        <img src="{{ '/assets/img/logo-hero-mark.png' | cacheBust }}" alt="Logo RED-K MOTORS" width="1200" height="656" decoding="async" fetchpriority="high" />
+      </picture>
+      {% endif %}
       {% if heroKicker %}<p class="hero__kicker">{{ heroKicker }}</p>{% endif %}
       {% if heroMeta %}<p class="hero__meta">{{ heroMeta }}</p>{% endif %}
       <h1 {% if heroAria %}id="{{ heroAria }}"{% endif %}>
         <span class="hero__title-main">{{ heroTitle }}</span>
         {% if heroSubtitle %}<span class="hero__title-sub">{{ heroSubtitle }}</span>{% endif %}
       </h1>
+      {% if heroShowRating %}
+      {% set badgeModifier = "google-pill--hero" %}
+      {% include "google-reviews-badge.njk" %}
+      {% endif %}
       {% if heroDesc %}<p class="hero__lede">{{ heroDesc }}</p>{% endif %}
       {% if heroActions %}
       <div class="hero__actions{% if heroActionsCro %} hero__actions--cro{% endif %}">
         {{ heroActions | safe }}
       </div>
       {% endif %}
+      {% if heroCinema %}
+      <p class="hero__scroll-hint">Défiler</p>
+      {% endif %}
     </div>
   </div>
+  {% if heroCinema %}</div>{% endif %}
 </section>
