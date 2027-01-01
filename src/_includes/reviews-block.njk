@@ -6,7 +6,7 @@
         class="reviews-section__rating"
         id="google-reviews-rating"
         role="group"
-        aria-label="Note Google : {{ site.googleReviews.rating }} sur 5, {{ site.googleReviews.count }} avis"
+        aria-label="{{ site.googleReviews.rating | googleRatingDisplay }} / {{ site.googleReviews.count }} avis. Note Google"
         data-rating="{{ site.googleReviews.rating }}"
         data-count="{{ site.googleReviews.count }}"
       >

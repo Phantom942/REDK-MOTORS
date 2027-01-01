@@ -2453,14 +2453,14 @@ body.design-stitch a[class*="btn--"] {
 }
 
 .design-stitch .cta-sticky__btn--whatsapp {
-  background: #25d366;
-  border-color: #25d366;
+  background: #075E54;
+  border-color: #075E54;
   color: #fff;
 }
 
 .design-stitch .cta-sticky__btn--whatsapp:hover {
-  background: #1fb855;
-  border-color: #1fb855;
+  background: #064E46;
+  border-color: #064E46;
   color: #fff;
 }
 

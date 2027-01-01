@@ -1711,7 +1711,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
   right: 30px;
   width: 60px;
   height: 60px;
-  background: #25D366;
+  background: #075E54;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1724,7 +1724,7 @@ body.is-nav-open .main-nav #primary-menu.is-open {
 }
 
 .whatsapp-float:hover {
-  background: #20BA5A;
+  background: #064E46;
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
 }
@@ -3706,7 +3706,7 @@ body.conversion-page .presta-listing__intro-links a {
 }
 
 .whatsapp-link {
-  background: #25D366;
+  background: #075E54;
   color: white;
   padding: 8px 15px;
   border-radius: 20px;
@@ -3717,7 +3717,7 @@ body.conversion-page .presta-listing__intro-links a {
 }
 
 .whatsapp-link:hover {
-  background: #20BA5A;
+  background: #064E46;
 }
 
 .socials {
@@ -7368,20 +7368,20 @@ a.review-card__name:hover {
     align-items: center;
     justify-content: center;
     padding: 14px 12px;
-    background: #25d366;
+    background: #075E54;
     color: #fff;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 700;
     text-decoration: none;
     text-align: center;
-    border: 2px solid #25d366;
+    border: 2px solid #075E54;
     transition: background 0.2s, color 0.2s;
   }
 
   .cta-sticky__btn--whatsapp:hover {
-    background: #1fb855;
-    border-color: #1fb855;
+    background: #064e46;
+    border-color: #064e46;
     color: #fff;
   }
 
@@ -7894,8 +7894,8 @@ html:has(.page-link-hub) {
 
   .link-hub__btn--featured:hover,
   .link-hub__btn--featured:focus-visible {
-    background: #1ebe57;
-    color: #042;
+    background: #064E46;
+    color: #fff;
   }
 }
 
@@ -7904,8 +7904,8 @@ html:has(.page-link-hub) {
 }
 
 .link-hub__btn--featured {
-  background: #25d366;
-  color: #063;
+  background: #075E54;
+  color: #fff;
 }
 
 .link-hub__btn .link-hub__icon {
