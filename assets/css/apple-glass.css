@@ -135,7 +135,7 @@ body.design-stitch .hero__content {
 
 body.design-stitch .hero__overlay {
   background:
-    linear-gradient(to bottom, rgba(8, 8, 10, 0.28) 0%, rgba(8, 8, 10, 0.08) 28%, rgba(8, 8, 10, 0.42) 72%, #0c0c0e 100%);
+    linear-gradient(to bottom, rgba(18, 21, 28, 0.28) 0%, rgba(18, 21, 28, 0.08) 28%, rgba(18, 21, 28, 0.42) 72%, var(--color-bg) 100%);
 }
 
 body.design-stitch .hero--home-cro .hero h1 {
@@ -526,7 +526,7 @@ body.design-stitch .blog-card {
   body.design-stitch .hero .btn--secondary,
   body.design-stitch .whatsapp-float,
   body.design-stitch .back-to-top {
-    background: #1c1c20;
+    background: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -743,7 +743,7 @@ body.design-stitch[data-page="index"] .hero__scroll-hint::after {
 body.design-stitch {
   background:
     radial-gradient(ellipse 70% 40% at 50% -10%, rgba(196, 30, 36, 0.08), transparent 55%),
-    #0c0c0e;
+    var(--color-bg);
 }
 
 body.design-stitch #main > section:not(.hero) {
@@ -804,7 +804,7 @@ body.design-stitch .blog-card,
 body.design-stitch .service-card {
   border-radius: 20px;
   border-color: rgba(255, 255, 255, 0.08);
-  background: #16161a;
+  background: var(--color-surface);
   box-shadow: none;
 }
 
@@ -1160,5 +1160,75 @@ body.design-stitch .main-nav__toggle:active {
   body.design-stitch .btn:active,
   body.design-stitch .cta-sticky__btn:active {
     transform: none;
+  }
+}
+
+/* Surfaces showroom sur tous les gabarits.
+   Les sections encore peintes par d'anciennes règles suivent les tokens. */
+body.design-stitch .site-footer,
+body.design-stitch .conversion-blog-teaser,
+body.design-stitch .price-examples-hub,
+body.design-stitch .conversion-tarifs-teaser,
+body.design-stitch .hook-offers,
+body.design-stitch .trust-bar,
+body.design-stitch .launch-offer,
+body.design-stitch .reassurance-strip,
+body.design-stitch .blog-conversion-strip,
+body.design-stitch .pricing-section,
+body.design-stitch .faq-section,
+body.design-stitch .conversion-nav {
+  background: var(--color-bg-low);
+  color: var(--color-text);
+  border-color: var(--color-metal-soft);
+}
+
+body.design-stitch .card,
+body.design-stitch .blog-filters,
+body.design-stitch .google-pill,
+body.design-stitch .direct-answer__fact,
+body.design-stitch .pricing-table-wrap,
+body.design-stitch .blog-article .article-cta,
+body.design-stitch .faq__answer {
+  background: var(--color-surface);
+  border-color: var(--color-metal-soft);
+  color: var(--color-text);
+}
+
+body.design-stitch .google-pill,
+body.design-stitch .google-pill:hover,
+body.design-stitch .google-pill__score {
+  color: var(--color-text);
+}
+
+body.design-stitch .google-pill__count {
+  color: var(--color-text-secondary);
+}
+
+body.design-stitch.page-link-hub,
+body.page-link-hub .link-hub,
+body.page-link-hub .link-hub__sky-base,
+html:has(.page-link-hub) {
+  background: var(--color-bg);
+  background-color: var(--color-bg);
+}
+
+@media (max-width: 768px) {
+  body.design-stitch .pricing-section,
+  body.design-stitch .pricing-section--readable {
+    background: var(--color-bg-low) !important;
+    color: var(--color-text);
+  }
+
+  body.design-stitch .pricing-table-wrap,
+  body.design-stitch .pricing-table thead th,
+  body.design-stitch .pricing-table tbody th,
+  body.design-stitch .pricing-table tbody td {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-metal-soft);
+  }
+
+  body.design-stitch .pricing-table tbody td {
+    color: var(--color-link);
   }
 }
