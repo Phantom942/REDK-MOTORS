@@ -117,6 +117,8 @@
   var frame = 0;
   var startedAt = 0;
   var lastDraw = 0;
+  var onScreen = true;
+  var armed = false;
   var mobile = window.matchMedia("(max-width: 768px)").matches;
   var minFrame = mobile ? 32 : 16;
 
@@ -165,7 +167,7 @@
   }
 
   function start() {
-    if (running || reduce.matches) return;
+    if (!armed || running || reduce.matches || !onScreen || document.hidden) return;
     running = true;
     startedAt = performance.now();
     hero.classList.add("has-smoke-canvas");
@@ -180,6 +182,7 @@
   }
 
   function startWhenIdle() {
+    armed = true;
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(start, { timeout: 1200 });
     } else {
@@ -196,4 +199,16 @@
       else start();
     });
   }
+  if ("IntersectionObserver" in window) {
+    var smokeView = new IntersectionObserver(function (entries) {
+      onScreen = entries.some(function (entry) { return entry.isIntersecting; });
+      if (onScreen) start();
+      else stop();
+    }, { rootMargin: "80px 0px" });
+    smokeView.observe(hero);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop();
+    else start();
+  });
 })();

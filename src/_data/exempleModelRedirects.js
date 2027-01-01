@@ -12,6 +12,7 @@ function withSlashVariants(from, to) {
   return [
     [slash, to],
     [bare, to],
+    [`${slash}index.html`, to],
   ];
 }
 
