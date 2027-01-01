@@ -10,10 +10,11 @@
         <h2 id="presta-hub-title">{{ prestationsHubTitle }}</h2>
         <p>{{ prestationsHubSubtitle }}</p>
       </div>
-      <form class="presta-hub__form" data-plate-whatsapp>
+      <form class="presta-hub__form" data-plate-whatsapp action="https://wa.me/33648745668" method="get" target="_blank">
+        <input type="hidden" name="text" value="Bonjour, je souhaite un devis chez RED-K MOTORS.&#10;Marque et modèle : &#10;Année : &#10;Le problème : &#10;Je joins une photo si besoin." />
         <label for="plate-number">Plaque d'immatriculation</label>
         <div class="presta-hub__form-row">
-          <input id="plate-number" name="plaque" type="text" inputmode="text" maxlength="10" placeholder="AB-123-CD" autocomplete="off" />
+          <input id="plate-number" type="text" inputmode="text" maxlength="10" placeholder="AB-123-CD" autocomplete="off" />
           <a
             id="plate-whatsapp"
             class="btn btn--primary"
