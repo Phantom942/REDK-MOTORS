@@ -816,7 +816,7 @@ body.design-stitch a[class*="btn--"] {
   font-family: var(--font-stitch-body, var(--font-secondary));
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--color-link, #ff4d52);
+  color: #b31217;
   text-decoration: none;
 }
 
