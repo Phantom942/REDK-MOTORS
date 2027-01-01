@@ -22,9 +22,9 @@ const PRICE_FAQ_BY_SLUG = {
   "recharge-clim":
     "Recharge clim : voir /exemples/prix-recharge-climatisation/ — devis après contrôle d'étanchéité du circuit.",
   "diagnostic-voyant-moteur":
-    "Diagnostic valise : grille sur /tarifs/. Offert si une réparation mécanique est validée ensuite (voir offre atelier).",
+    "Diagnostic 50 à 100 €. Offert si les réparations sont faites chez RED-K MOTORS le jour même. Grille sur /tarifs/.",
   "diagnostic-electronique":
-    "Lecture codes + diagnostic : tarif sur /tarifs/ — offert en cas d'intervention mécanique validée.",
+    "Diagnostic 50 à 100 €. Offert si les réparations sont faites chez RED-K MOTORS le jour même. Grille sur /tarifs/.",
   amortisseurs:
     "Remplacement par essieu (avant ou arrière) : devis après contrôle géométrie et état des coupelles — jamais un seul côté.",
   embrayage:

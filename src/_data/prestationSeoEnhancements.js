@@ -402,7 +402,7 @@ module.exports = {
       {
         question: "Combien coûte un diagnostic voyant ?",
         answer:
-          "Forfait lecture + explication selon la grille /tarifs/ et /blog/articles/prix-diagnostic-auto-94/. Le coût de réparation est séparé et validé après diagnostic.",
+          "Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même. Grille /tarifs/. Le coût de réparation est séparé et validé après diagnostic.",
       },
       {
         question: "Le voyant peut-il venir du turbo ou de l'EGR ?",
@@ -572,7 +572,7 @@ module.exports = {
       {
         question: "Combien coûte un diagnostic électronique ?",
         answer:
-          "Grille sur /tarifs/ — souvent offert si une intervention mécanique est validée ensuite à l'atelier.",
+          "50 à 100 €. Offert si les réparations sont faites chez RED-K MOTORS le jour même. Grille sur /tarifs/.",
       },
       {
         question: "Différence avec le diagnostic voyant moteur ?",

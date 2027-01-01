@@ -6,7 +6,7 @@ module.exports = {
   diagnostic: {
     question: "Combien coûte un diagnostic auto à Ivry-sur-Seine ?",
     answer:
-      "Comptez en général 50 à 100 € TTC pour un diagnostic valise multimarques (30 à 45 min selon le véhicule). Le montant exact est confirmé au devis — rien n'est facturé sans votre accord.",
+      "Un diagnostic coûte 50 à 100 € TTC (valise multimarques, 30 à 45 min selon le véhicule). Il est offert si les réparations sont faites chez RED-K MOTORS le jour même. Rien n'est facturé sans votre accord.",
     price: "50–100 € TTC",
     duration: "30–45 min",
     booking: "RDV sous 48 h (créneaux express possibles)",

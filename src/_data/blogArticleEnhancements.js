@@ -32,7 +32,7 @@ module.exports = {
           name: "Combien coûte un diagnostic voyant moteur ?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Comptez en général 50 à 100 € pour un diagnostic électronique à la valise, devis écrit avant toute réparation chez RED-K MOTORS à Ivry-sur-Seine.",
+            text: "Un diagnostic coûte 50 à 100 €. Il est offert si les réparations sont faites chez RED-K MOTORS le jour même, à Ivry-sur-Seine. Devis écrit avant toute réparation.",
           },
         },
         {
