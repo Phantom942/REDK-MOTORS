@@ -1,5 +1,5 @@
 {% set prestationsHubTitle = prestationsHubTitle or "Nos prestations auto au juste prix" %}
-{% set prestationsHubSubtitle = prestationsHubSubtitle or "Entrez votre plaque pour accéder rapidement aux services adaptés à votre véhicule." %}
+{% set prestationsHubSubtitle = prestationsHubSubtitle or "Indiquez votre plaque : le message WhatsApp s'ouvre avec cette plaque." %}
 {% set prestaHubCategories = prestaHubCategories or [] %}
 {% set prestaHubCategoryKeys = prestaHubCategoryKeys or [] %}
 {% set prestaHubServices = prestaHubServices or [] %}
@@ -10,11 +10,19 @@
         <h2 id="presta-hub-title">{{ prestationsHubTitle }}</h2>
         <p>{{ prestationsHubSubtitle }}</p>
       </div>
-      <form class="presta-hub__form" action="/contact/" method="get">
+      <form class="presta-hub__form" data-plate-whatsapp>
         <label for="plate-number">Plaque d'immatriculation</label>
         <div class="presta-hub__form-row">
-          <input id="plate-number" type="text" inputmode="text" maxlength="10" placeholder="AB-123-CD" autocomplete="off" required />
-          <button class="btn btn--primary" type="submit">Rechercher</button>
+          <input id="plate-number" name="plaque" type="text" inputmode="text" maxlength="10" placeholder="AB-123-CD" autocomplete="off" />
+          <a
+            id="plate-whatsapp"
+            class="btn btn--primary"
+            href="{{ site.whatsappUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="click_whatsapp"
+            data-track-pos="plate_form"
+          >Envoyer ma plaque sur WhatsApp</a>
         </div>
       </form>
     </div>
@@ -83,14 +91,14 @@
       </div>
 
       <aside class="presta-hub__cta" aria-label="Devis rapide">
-        <h3>Devis en quelques clics</h3>
-        <p>Indiquez votre plaque et vos besoins : on vous rappelle avec une estimation claire.</p>
+        <h3>Devis par appel ou WhatsApp</h3>
+        <p>Indiquez votre plaque et vos besoins. Pas de formulaire en ligne : appel ou WhatsApp.</p>
         <ul>
-          <li>Réponse rapide</li>
+          <li>Réponse en journée, lun–sam 9h–19h</li>
           <li>Devis gratuit</li>
           <li>Validation avant travaux</li>
         </ul>
-        <a class="btn btn--primary" href="/contact/">Obtenir un devis</a>
+        <a class="btn btn--primary" href="tel:{{ site.phone }}" data-track="click_call" data-track-pos="presta_hub">Appeler {{ site.phoneDisplayCompact | default(site.phoneDisplay) }}</a>
       </aside>
     </div>
     {% endif %}

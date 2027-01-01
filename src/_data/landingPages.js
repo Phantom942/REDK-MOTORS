@@ -45,7 +45,7 @@ const landingPages = {
       "Réparation possible sur place",
     ],
     prestaHubTitle: "Décrivez vos symptômes pour une estimation rapide",
-    prestaHubSubtitle: "Indiquez votre plaque et vos symptômes — on vous rappelle avec une première estimation.",
+    prestaHubSubtitle: "Indiquez votre plaque et vos symptômes. Envoyez-les sur WhatsApp — pas de formulaire en ligne.",
     processSteps: PROCESS_STEPS,
     services: [
       { title: "Lecture codes défaut OBD", url: "/prestations/diagnostic-voyant-moteur/" },

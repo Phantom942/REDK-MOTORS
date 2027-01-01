@@ -217,14 +217,14 @@ const AD_OVERRIDES = {
     heroDesc:
       "Ne roulez pas en doute : lecture des codes, explication claire et devis avant réparation.",
     prestaHubTitle: "Décrivez vos symptômes pour une estimation rapide",
-    prestaHubSubtitle: "Plaque + symptômes — on vous rappelle avec une première estimation.",
+    prestaHubSubtitle: "Plaque + symptômes : envoyez-les sur WhatsApp.",
   },
   "recherche-de-panne": {
     heroTitle: "Voiture en panne — recherche de panne en atelier",
     heroKicker: "Urgence · Toutes marques",
     heroDesc: "Identification de la cause en atelier, devis clair — rien sans votre accord.",
     prestaHubTitle: "Décrivez vos symptômes pour une estimation rapide",
-    prestaHubSubtitle: "Indiquez plaque et symptômes — rappel en journée.",
+    prestaHubSubtitle: "Indiquez plaque et symptômes, puis envoyez-les sur WhatsApp.",
   },
   "revision-entretien": {
     heroTitle: "Révision Constructeur à Ivry — Carnet Respecté",

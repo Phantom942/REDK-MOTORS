@@ -2599,6 +2599,9 @@ body.design-stitch a[class*="btn--"] {
 
 .design-stitch .presta-hub__form-row .btn {
   min-height: 48px;
+  flex: 1 1 100%;
+  text-align: center;
+  white-space: normal;
 }
 
 .design-stitch .presta-hub__content {
