@@ -1212,12 +1212,6 @@ html:has(.page-link-hub) {
   background-color: var(--color-bg);
 }
 
-body.page-link-hub .link-hub__btn {
-  background: var(--color-surface);
-  border: 1px solid var(--color-metal-soft);
-  color: var(--color-text);
-}
-
 @media (max-width: 768px) {
   body.design-stitch .pricing-section,
   body.design-stitch .pricing-section--readable {
